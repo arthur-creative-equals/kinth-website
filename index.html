@@ -1,0 +1,1289 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>kinth · A daily check-in for designers</title>
+<meta name="description" content="Kinth is a 30-second daily check-in for designers who work on their own. See who else is having the same day, and find your kinth. Coming soon.">
+<link rel="canonical" href="https://kinth.creativeequals.com/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="kinth">
+<meta property="og:title" content="kinth · Working alone, never on your own">
+<meta property="og:description" content="Kinth is a 30-second daily check-in for designers who work on their own. See who else is having the same day, and find your kinth. Coming soon.">
+<meta property="og:url" content="https://kinth.creativeequals.com/">
+<meta property="og:image" content="https://kinth.creativeequals.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="kinth: Working alone, never on your own. Find your kinth. A 30-second daily check-in for designers. Seven colourful characters standing on a dotted line.">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="kinth · Working alone, never on your own">
+<meta name="twitter:description" content="Kinth is a 30-second daily check-in for designers who work on their own. See who else is having the same day, and find your kinth. Coming soon.">
+<meta name="twitter:image" content="https://kinth.creativeequals.com/og-image.png">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+/* Layout: one long scroll story on a designer's canvas. White and ink chapters, the cast as the moving parts, dotted horizons and selection handles as the drawn detail. Committed light look with ink chapters (set explicitly, not theme-switched). */
+:root {
+  color-scheme: light;
+  --white: #FFFFFF; --fog: #F7F6F9; --mist: #ECEAF0;
+  --ink: #1E1B2E; --graphite: #6B6878; --on-ink: #F6F3EE; --on-ink-muted: #ABA6BD;
+  --flow: #FFC53D; --flow-soft: #FFF3CC; --flow-deep: #8A6200;
+  --good: #3CC6A0; --good-soft: #DDF5EC; --good-deep: #1E7A60;
+  --meh: #E9B98A; --meh-soft: #F6EFE4; --meh-deep: #7A6446;
+  --stuck: #B18CFF; --stuck-soft: #EFE8FF; --stuck-deep: #5B3FC4;
+  --drained: #4DA8FF; --drained-soft: #E5F0FC; --drained-deep: #1F5E9E;
+  --lilac-deep: #5B3FC4; --indigo: #2A1F5C;
+  --construct: rgba(30, 27, 46, 0.3); --construct-ink: rgba(246, 243, 238, 0.28);
+  --display: 'Parkinsans', 'DM Sans', system-ui, sans-serif;
+  --body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gutter-l: max(clamp(20px, 5.5vw, 112px), env(safe-area-inset-left, 0px));
+  --gutter-r: max(clamp(20px, 5.5vw, 112px), env(safe-area-inset-right, 0px));
+}
+* { box-sizing: border-box; }
+html { background: var(--white); }
+/* Nothing (like a falling character) may make the page longer than the footer */
+main { display: block; overflow-y: clip; overflow-x: clip; }
+body { margin: 0; background: var(--white); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--white); }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: -0.045em; line-height: 0.92; text-wrap: balance; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { width: 100%; max-width: 1680px; margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+.ink { background: var(--ink); color: var(--on-ink); }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--graphite); }
+.ink .eyebrow { color: var(--on-ink-muted); }
+.lede { font-size: clamp(17px, 1.3vw, 25px); color: var(--graphite); max-width: 34ch; }
+.ink .lede { color: var(--on-ink-muted); }
+.mask { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0.04em 0.2em; margin: -0.06em -0.04em -0.2em; }
+.mask > span { display: inline-block; }
+.wd { display: inline-block; white-space: nowrap; }
+h2.split .wd { overflow: hidden; vertical-align: top; padding: 0.04em 0.03em 0.2em; margin: -0.04em -0.03em -0.2em; }
+.ch { display: inline-block; will-change: transform; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--lilac-deep); outline-offset: 4px; }
+.horizon { border-top: 3px dotted var(--construct); }
+.ink .horizon { border-color: var(--construct-ink); }
+
+/* Cursor */
+.cursor { position: fixed; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--ink); border: 2px solid #fff; pointer-events: none; z-index: 100; transition: width .25s, height .25s, margin .25s, opacity .3s; display: none; opacity: 0; }
+.cursor.on { opacity: 1; }
+.cursor.big { width: 48px; height: 48px; margin: -24px 0 0 -24px; }
+@media (pointer: fine) { .js .cursor { display: block; } }
+
+/* Opening: "Together" */
+.opening { position: fixed; inset: 0; z-index: 90; background: var(--lilac-deep); display: none; place-items: center; --r: -2px;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px));
+          mask: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 1px)); cursor: pointer; }
+.js .opening { display: grid; }
+.opening .mark { width: 112px; height: 124px; color: #fff; position: absolute; overflow: visible; }
+.opening .five { display: flex; gap: 10px; align-items: flex-end; position: absolute; }
+.opening .five img { width: 58px; height: auto; }
+.opening .skip { position: absolute; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); font-size: 13px; color: rgba(255,255,255,.7); }
+
+/* Header */
+.top { position: absolute; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 20; }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 22px; }
+.lockup { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.lockup .logo { height: 34px; width: auto; display: block; overflow: visible; }
+.lockup .x { font-weight: 500; color: var(--graphite); font-size: 18px; }
+.lockup .ce { width: 32px; height: 32px; display: block; }
+.soon { display: inline-block; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 999px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: var(--flow); }
+
+/* Hero */
+.hero { position: relative; z-index: 2; padding-top: clamp(110px, 12vw, 150px); overflow-x: clip; overflow-y: visible; background: var(--white); }
+.hero h1 { font-size: clamp(50px, 9vw, 176px); }
+.hero h1 .l2 { display: block; }
+.sel { position: relative; display: inline-block; }
+.sel .box { position: absolute; inset: 0.04em -0.12em -0.06em -0.12em; border: 2px dashed var(--construct); pointer-events: none; }
+.sel .h { position: absolute; width: 12px; height: 12px; background: var(--white); border: 2px solid var(--ink); }
+.sel .h.tl { left: -7px; top: -7px; } .sel .h.tr { right: -7px; top: -7px; } .sel .h.bl { left: -7px; bottom: -7px; } .sel .h.br { right: -7px; bottom: -7px; }
+.sel .tag { position: absolute; left: -2px; top: -30px; font: 600 12px/1 var(--body); letter-spacing: 0; padding: 5px 8px; border-radius: 4px; background: var(--ink); color: #fff; white-space: nowrap; }
+.hero-sub { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; margin-top: clamp(24px, 3vw, 40px); }
+.hero-sub .find { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.2vw, 44px); letter-spacing: -0.025em; line-height: 1; }
+.hero-sub p { max-width: 36ch; color: var(--graphite); font-size: clamp(16px, 1.25vw, 24px); }
+.stage { position: relative; margin-top: clamp(40px, 6vw, 80px); }
+.cast { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(2px, 2vw, 32px); align-items: end; padding-right: clamp(28px, 7vw, 150px); }
+/* The horizon has a drawn end, so the step off has somewhere to happen */
+.stage .horizon { position: relative; }
+.stage .horizon::after { content: ""; position: absolute; right: 0; top: -9px; width: 3px; height: 15px; border-radius: 2px; background: var(--construct); }
+.cast .c { justify-self: center; width: 100%; max-width: 210px; transform-origin: 50% 100%; will-change: transform; }
+.cast .pp { display: block; }
+.cast img { width: 100%; transform-origin: 50% 100%; cursor: pointer; }
+.scrollcue { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 600; color: var(--graphite); padding-block: 22px 40px; }
+.scrollcue i { width: 60px; border-top: 2px dotted var(--construct); }
+
+/* Day */
+.day { position: relative; min-height: 100vh; min-height: 100lvh; overflow: hidden; }
+.day-in { min-height: 100vh; min-height: 100lvh; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 5vw, 96px); align-items: center; padding-block: 90px; }
+.clockcol { display: grid; gap: 18px; align-content: center; container-type: inline-size; min-width: 0; }
+.clock { display: flex; font-family: var(--display); font-weight: 800; font-size: clamp(64px, 12vw, 300px); font-size: clamp(56px, min(12vw, 31cqw), 300px); letter-spacing: -0.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.digit { height: 1em; overflow: hidden; display: inline-block; width: 0.66em; text-align: center; }   /* fixed slot per digit, so 1 and 0 sit the same distance from the colon */
+.digit .strip { display: block; }
+.digit .strip b { display: block; height: 1em; font-weight: inherit; }
+.colon { padding-inline: 0.07em; animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.moodtag { white-space: nowrap; display: inline-flex; align-items: center; gap: 12px; justify-self: start; padding: 8px 16px 8px 8px; border-radius: 999px; background: var(--meh); color: var(--ink); border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); font-weight: 600; font-size: clamp(15px, 1.2vw, 20px); transition: background-color .35s; }
+.moodtag img { width: 40px; height: 40px; object-fit: contain; object-position: 50% 100%; background: #fff; border-radius: 50%; border: 2px solid var(--ink); padding: 2px; }
+.stack { position: relative; display: grid; }
+.lines { grid-area: 1 / 1; display: grid; gap: clamp(14px, 2vw, 30px); align-content: center; }
+.dline { font-family: var(--display); font-weight: 600; font-size: clamp(26px, 3.4vw, 92px); line-height: 1.08; letter-spacing: -0.03em; }
+.dline .t { font-family: var(--body); font-weight: 600; font-size: max(12px, 0.3em); letter-spacing: 0.04em; color: var(--on-ink-muted); display: block; margin-bottom: 0.35em; font-variant-numeric: tabular-nums; }
+mark { background: none; color: inherit; position: relative; z-index: 0; }
+/* Highlight per word, so it follows the text when a phrase wraps onto two lines */
+mark .wd { background-image: linear-gradient(var(--hl, var(--flow)), var(--hl, var(--flow))); background-repeat: no-repeat; background-position: -0.04em 92%; background-size: calc(var(--s, 1) * (100% + 0.08em)) 0.36em; }
+mark .wd:not(:last-child) { padding-right: 0.26em; margin-right: -0.26em; }
+.payoff { grid-area: 1 / 1; align-self: center; font-family: var(--display); font-weight: 700; font-size: clamp(38px, 5.4vw, 136px); line-height: 1; letter-spacing: -0.045em; color: var(--flow); }
+.payoff .sq { position: relative; display: inline-block; }
+.payoff svg { position: absolute; left: -2%; width: 104%; bottom: -0.32em; height: 0.36em; overflow: visible; }
+.payoff path { fill: none; stroke: var(--flow); stroke-width: 6; stroke-linecap: round; }
+
+/* Flick */
+.flick { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; transition: background-color .5s; }
+.flick .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 40px; align-items: center; position: relative; z-index: 2; padding-block: 60px; }
+.flick h2 { font-size: clamp(42px, 5.4vw, 112px); max-width: 13ch; }
+.flick .lede { margin-top: 24px; }
+.moodrow { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 8px; }
+.moodrow span { font-size: 14px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1.5px solid var(--mist); background: var(--white); display: inline-flex; align-items: center; gap: 7px; transition: border-color .3s, transform .3s; }
+.moodrow span i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.moodrow span.on { border: 2px solid var(--ink); transform: translateY(-3px); }
+.phone { justify-self: center; width: min(26vw, 46svh, 440px); aspect-ratio: 340 / 640; border-radius: 44px; background: var(--white); border: 2.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); padding: 22px 18px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 14px; position: relative; }
+.phone .notch { width: 84px; height: 22px; border-radius: 99px; background: var(--ink); justify-self: center; }
+.phone .q { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: -0.015em; line-height: 1.15; text-align: center; }
+.deck { position: relative; }
+.card { position: absolute; inset: 0; border-radius: 22px; border: 2px solid var(--ink); display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: 18px 14px; transform-origin: 50% 120%; }
+.card img { width: 62%; align-self: end; border-bottom: 2.5px dotted var(--construct); }
+.card b { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; margin-top: 12px; }
+.pbtn { height: 50px; border-radius: 999px; background: var(--lilac-deep); color: #fff; border: 2px solid var(--indigo); font-weight: 600; font-size: 16px; display: grid; place-items: center; }
+
+/* Kinth writes back */
+.back { padding-block: clamp(110px, 13vw, 170px); overflow: hidden; background: var(--white); }
+.back .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.back h2 { font-size: clamp(42px, 5.4vw, 112px); }
+.back .lede { margin-top: 24px; }
+.today { position: relative; justify-self: center; width: min(460px, 100%); display: grid; justify-items: center; }
+.today .me { position: relative; width: min(220px, 48vw); }
+.today .me img { width: 100%; transform-origin: 50% 100%; }
+.today .hz { width: 100%; border-top: 3px dotted var(--construct); }
+.badge { position: absolute; right: -14px; top: 18%; min-width: 46px; height: 46px; padding-inline: 12px; border-radius: 23px 23px 23px 6px; background: var(--white); border: 2.5px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 22px; font-variant-numeric: tabular-nums; z-index: 3; }
+.note { position: relative; width: 100%; margin-top: 26px; background: var(--drained-soft); border-radius: 16px; border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); padding: 44px 24px 24px; }
+.note h3 { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2vw, 30px); line-height: 1.12; letter-spacing: -0.02em; color: var(--ink); }
+.note p { margin-top: 10px; color: var(--drained-deep); font-size: 16px; }
+.slip { position: absolute; left: 18px; top: -22px; background: var(--white); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; line-height: 1.3; transform: rotate(-3deg); }
+.slip small { display: block; color: var(--graphite); font-weight: 600; font-size: 11.5px; }
+.slip b { font-weight: 600; }
+.flyer { position: absolute; z-index: 4; font-weight: 600; font-size: 14px; padding: 7px 12px; border-radius: 14px 14px 14px 4px; background: var(--drained-soft); border: 2px solid var(--ink); white-space: nowrap; pointer-events: none; opacity: 0; }
+
+/* Room */
+.room { position: relative; height: 100vh; height: 100lvh; overflow: hidden; background: var(--white); }
+.floor { position: absolute; left: 0; right: 0; bottom: 0; background: var(--fog); }
+.floor svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.floor line { stroke: var(--construct); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+.floor line.edge { stroke: rgba(30, 27, 46, 0.22); stroke-dasharray: none; }
+.world { position: absolute; inset: 0; }
+.fig { position: absolute; transform-origin: 50% 100%; }
+.fig img { width: 100%; transform-origin: 50% 100%; }
+.fig .shadow { position: absolute; left: 8%; right: 8%; bottom: -5%; height: 12%; border-radius: 50%; background: rgba(30, 27, 46, 0.08); z-index: -1; }
+.fig.hot img { cursor: pointer; }
+.bubble { position: absolute; bottom: 62%; left: 86%; width: max-content; max-width: 230px; font-size: 14px; line-height: 1.3; padding: 10px 12px; border-radius: 14px 14px 14px 4px; background: var(--white); border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+.bubble small { display: block; font-size: 11.5px; font-weight: 600; color: var(--graphite); margin-bottom: 3px; }
+.you .chip { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); white-space: nowrap; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 999px; background: var(--stuck-soft); color: var(--stuck-deep); border: 2px solid var(--ink); }
+.dust { position: absolute; left: -30%; right: -30%; bottom: -10px; height: 30px; border-radius: 50%; background: rgba(177, 140, 255, .45); opacity: 0; }
+.room-copy { position: absolute; left: 0; right: 0; top: clamp(70px, 10vh, 120px); z-index: 300; pointer-events: none; }
+.rcs { display: grid; }
+.rc { grid-area: 1 / 1; max-width: min(1180px, 100%); }
+.rc h2 { font-size: clamp(40px, 5.4vw, 112px); }
+.rc p:not(.eyebrow) { margin-top: 14px; font-size: clamp(16px, 1.25vw, 24px); color: var(--graphite); max-width: 40ch; }
+.live { margin-top: 18px; display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 12px; border-radius: 999px; background: var(--ink); color: var(--on-ink); font-weight: 600; font-size: clamp(14px, 1.1vw, 18px); }
+.live b { font-family: var(--display); font-weight: 700; font-variant-numeric: tabular-nums; min-width: 1.3em; text-align: right; }
+.live i { width: 10px; height: 10px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 0 rgba(60, 198, 160, .6); animation: pulse 1.8s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(60, 198, 160, 0); } 100% { box-shadow: 0 0 0 0 rgba(60, 198, 160, 0); } }
+
+/* Answers */
+.answers { background: var(--fog); padding-block: clamp(110px, 14vw, 180px); overflow: hidden; }
+.answers .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.answers h2 { font-size: clamp(46px, 6.6vw, 132px); }
+.answers .lede { margin-top: 24px; }
+.board { position: relative; min-height: 440px; display: grid; place-items: center; }
+.qcard { position: relative; width: min(400px, 86vw); background: var(--white); border-radius: 16px; padding: 22px; border: 2px solid var(--stuck); box-shadow: 5px 5px 0 var(--ink); display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: center; }
+.qcard img { width: 64px; }
+.qcard small { font-size: 13px; font-weight: 600; color: var(--graphite); display: block; margin-bottom: 4px; }
+.qcard p { font-family: var(--display); font-weight: 600; font-size: 20px; line-height: 1.2; letter-spacing: -0.01em; }
+.sticker { position: absolute; font-weight: 600; font-size: clamp(15px, 1.3vw, 19px); padding: 10px 16px; border-radius: 999px; border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); white-space: nowrap; color: var(--ink); background: var(--stuck-soft); cursor: default; }
+
+/* Name */
+.trust { padding-block: clamp(110px, 14vw, 180px); overflow: hidden; position: relative; }
+.trust .grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+.trust h2 { font-size: clamp(46px, 6.6vw, 132px); }
+.trust .lede { margin-top: 24px; max-width: 36ch; }
+.tagstage { position: relative; display: grid; justify-items: center; padding-top: 40px; }
+.tagstage .char { width: min(320px, 66vw); border-bottom: 3px dotted var(--construct-ink); }
+.nametag { position: absolute; top: 80%; left: 66%; transform: translate(-50%, -50%) rotate(-6deg); width: min(220px, 52vw); background: #fff; color: var(--ink); border: 2.5px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--stuck); overflow: hidden; }
+.nametag .hi { background: var(--flow); padding: 8px 14px 6px; font-family: var(--display); font-weight: 700; font-size: 18px; letter-spacing: -0.01em; border-bottom: 2.5px solid var(--ink); }
+.reel { height: 54px; overflow: hidden; position: relative; }
+.reel ul { list-style: none; margin: 0; padding: 0; }
+.reel li { height: 54px; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.4vw, 26px); letter-spacing: -0.02em; }
+
+/* Won't */
+.wont { padding-block: clamp(110px, 14vw, 170px); overflow: hidden; background: var(--white); }
+.wont h2 { font-size: clamp(42px, 6.4vw, 124px); max-width: 12ch; }
+.rows { margin-top: clamp(40px, 6vw, 72px); display: grid; gap: 4px; }
+.row { display: flex; gap: clamp(28px, 4vw, 64px); white-space: nowrap; will-change: transform; }
+.row span { position: relative; font-family: var(--display); font-weight: 700; font-size: clamp(56px, 10vw, 200px); letter-spacing: -0.045em; line-height: 1.1; color: var(--mist); }
+.row span::after { content: ""; position: absolute; left: -2%; right: -2%; top: 52%; height: clamp(5px, 0.7vw, 10px); border-radius: 6px; background: var(--ink); transform: rotate(var(--r, -2deg)) scaleX(var(--s, 1)); transform-origin: 0 50%; }
+.wont .kept { margin-top: clamp(40px, 6vw, 64px); display: flex; flex-wrap: wrap; gap: 12px; }
+.wont .kept span { font-size: 15px; font-weight: 600; padding: 10px 16px; border-radius: 999px; background: var(--good-soft); color: var(--good-deep); }
+
+/* Finale */
+.finale { padding-top: clamp(120px, 16vw, 200px); overflow: hidden; position: relative; }
+.finale h2 { font-size: clamp(64px, 15vw, 300px); letter-spacing: -0.055em; text-align: center; }
+.finale h2 .ch { transform-origin: 50% 100%; }
+.together { display: flex; justify-content: center; align-items: flex-end; gap: clamp(8px, 2vw, 28px); margin-top: clamp(40px, 6vw, 80px); }
+.together img { width: clamp(34px, 9vw, 160px); transform-origin: 50% 100%; }
+.fin-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px; padding-block: 28px calc(36px + env(safe-area-inset-bottom, 0px)); }
+.finale .lockup { color: var(--on-ink); }
+.finale .lockup .x { color: var(--on-ink-muted); }
+.fin-foot p { font-size: 14px; color: var(--on-ink-muted); }
+.fin-foot p a { color: #FFFFFF; text-decoration: underline; text-underline-offset: 3px; }
+.fin-foot p a:hover { text-decoration-thickness: 2px; }
+.fin-foot p a:focus-visible { outline-color: #FFFFFF; }
+
+/* Numbered benefit eyebrows */
+.eyebrow .num { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; background: var(--ink); color: var(--white); font-size: 12px; letter-spacing: 0; vertical-align: 1px; }
+.ink .eyebrow .num { background: var(--on-ink); color: var(--ink); }
+
+/* The problem */
+.why { padding-block: clamp(120px, 14vw, 200px) clamp(40px, 6vw, 90px); position: relative; z-index: 1; }
+.why h2 { font-size: clamp(42px, 6.4vw, 140px); margin-top: 18px; }
+.why h2 .ln { display: block; }
+.why-cols { margin-top: clamp(32px, 4vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px clamp(24px, 5vw, 96px); max-width: 1180px; }
+.why-cols .lede { max-width: 38ch; }
+
+.cite { margin-top: clamp(28px, 3vw, 44px); font-size: 14px; line-height: 1.5; color: var(--graphite); max-width: 70ch; padding-top: 16px; border-top: 2px dotted var(--construct); }
+.cite span { font-weight: 600; color: var(--ink); }
+.cite a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ink .cite { color: var(--on-ink-muted); border-color: var(--construct-ink); }
+.ink .cite span, .ink .cite a { color: var(--on-ink); }
+
+/* The problem: beats light up as you read, a message typed and deleted */
+.why-grid { margin-top: clamp(36px, 5vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(32px, 6vw, 120px); align-items: center; }
+.beats { display: grid; gap: clamp(18px, 2vw, 32px); }
+.beat { font-family: var(--display); font-weight: 600; font-size: clamp(21px, 2.1vw, 36px); line-height: 1.22; letter-spacing: -0.018em; color: var(--on-ink); max-width: 30ch; text-wrap: pretty; }
+.why-line { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.3vw, 40px); line-height: 1.2; letter-spacing: -0.02em; color: var(--on-ink); max-width: 22ch; }
+.why-grid .draft { position: relative; top: auto; }
+.beat mark { background-image: linear-gradient(transparent 62%, var(--hl) 62%, var(--hl) 92%, transparent 92%); }
+.draft { position: relative; background: var(--white); color: var(--ink); border: 2px solid var(--ink); border-radius: 22px; box-shadow: 7px 7px 0 var(--stuck); padding: 18px; display: grid; gap: 14px; max-width: 460px; width: 100%; justify-self: end; position: sticky; top: 22vh; }
+.dhead { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; border-bottom: 2px dotted var(--construct); font-size: 15px; }
+.dhead small { font-size: 12px; font-weight: 600; color: var(--graphite); display: inline-flex; align-items: center; gap: 6px; }
+.dhead small i { width: 8px; height: 8px; border-radius: 50%; background: var(--good); }
+.msg { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; font-size: 15px; line-height: 1.35; }
+.msg .av { width: 30px; height: 30px; border-radius: 9px; border: 2px solid var(--ink); display: grid; place-items: end center; overflow: hidden; padding-top: 3px; }
+.msg .av img { width: 70%; }
+.msg b { font-size: 13px; }
+.msg .rx { display: block; margin-top: 3px; font-size: 12px; font-weight: 600; color: var(--graphite); }
+.dbox { position: relative; min-height: 48px; border: 2px solid var(--ink); border-radius: 14px; padding: 12px 14px; font-size: 15px; display: flex; align-items: center; }
+.dbox .ph { position: absolute; left: 14px; color: var(--graphite); }
+.dbox .caret { width: 2px; height: 1.2em; background: var(--ink); margin-left: 1px; animation: blink 1s steps(2) infinite; }
+.dnote { position: absolute; right: 18px; bottom: -14px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--ink); color: var(--on-ink); opacity: 0; }
+/* Ink sections butt together: hide any hairline from sub-pixel rounding */
+.day { box-shadow: 0 -4px 0 var(--ink); }
+
+/* Why not just... */
+.alts { padding-block: clamp(110px, 13vw, 180px); background: var(--white); overflow: hidden; }
+.alts h2 { font-size: clamp(42px, 6vw, 124px); max-width: 14ch; }
+.altgrid { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+.alt { position: relative; background: var(--bg, var(--fog)); border: 2px solid var(--ink); border-radius: 22px; box-shadow: 5px 5px 0 var(--ink); padding: clamp(14px, 1.3vw, 20px) clamp(14px, 1.3vw, 20px) clamp(20px, 1.8vw, 28px); display: grid; align-content: start; gap: 10px; }
+.alt > b { font-family: var(--display); font-weight: 700; font-size: clamp(21px, 1.7vw, 30px); letter-spacing: -0.025em; line-height: 1.05; margin-top: 8px; padding-inline: 4px; }
+.alt > p { color: var(--graphite); font-size: clamp(15px, 1.05vw, 18px); padding-inline: 4px; }
+.mini-ui { height: clamp(150px, 12vw, 196px); background: var(--white); border: 2px solid var(--ink); border-radius: 14px; overflow: hidden; position: relative; font-size: 13px; }
+.m-slack { display: grid; align-content: start; padding: 8px 0; }
+.m-slack .ch { display: flex; justify-content: space-between; align-items: center; padding: 5px 12px; font-weight: 600; color: var(--graphite); }
+.m-slack .ch:nth-child(2) { color: var(--ink); background: var(--mist); }
+.m-slack .ch i { font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: var(--ink); border-radius: 999px; padding: 1px 7px; min-width: 26px; text-align: center; font-variant-numeric: tabular-nums; }
+.m-social .feed { display: grid; gap: 8px; padding: 10px; }
+.m-social .post { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; padding: 8px; border: 1.5px solid var(--mist); border-radius: 10px; }
+.m-social .pa { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink); }
+.m-social p { font-weight: 600; line-height: 1.25; }
+.m-social small { color: #D9467A; font-weight: 600; }
+.m-chat { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: 6px; padding: 10px; }
+.m-chat .bub { padding: 6px 10px; border-radius: 14px 14px 14px 4px; background: var(--mist); font-weight: 500; white-space: nowrap; }
+.m-chat .bub.me { align-self: flex-end; border-radius: 14px 14px 4px 14px; background: var(--ink); color: var(--on-ink); }
+.m-well { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px; }
+.m-well svg { width: 64px; height: 64px; transform: rotate(-90deg); }
+.m-well circle { fill: none; stroke-width: 7; }
+.m-well .trk { stroke: var(--mist); }
+.m-well .arc { stroke: var(--stuck); stroke-linecap: round; stroke-dasharray: 163.4; stroke-dashoffset: 158; }
+.m-well b { font-family: var(--display); font-size: 16px; display: block; }
+.m-well p { color: var(--graphite); line-height: 1.3; margin-top: 4px; font-size: 12.5px; }
+.stamp { position: absolute; right: -14px; top: -18px; z-index: 2; font-family: var(--display); font-weight: 800; font-size: clamp(15px, 1.2vw, 20px); letter-spacing: 0.02em; text-transform: uppercase; color: var(--lilac-deep); border: 3px solid var(--lilac-deep); border-radius: 10px; padding: 5px 11px; transform: rotate(8deg); background: var(--white); pointer-events: none; box-shadow: 3px 3px 0 var(--lilac-deep); }
+.ailine { margin-top: clamp(64px, 8vw, 120px); text-align: center; font-family: var(--display); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; font-size: clamp(32px, 4.6vw, 96px); text-wrap: balance; }
+.ailine .ai1 { color: var(--graphite); }
+.ailine .ai2 mark { background-image: linear-gradient(transparent 62%, var(--flow) 62%, var(--flow) 92%, transparent 92%); }
+
+/* What Kinth is */
+.what { padding-block: clamp(110px, 13vw, 180px); background: var(--fog); overflow: hidden; }
+.what-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 24px 48px; align-items: end; }
+.what h2 { font-size: clamp(44px, 6.4vw, 132px); }
+.steps { list-style: none; margin: clamp(40px, 5vw, 72px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 40px); }
+.step .sv { position: relative; height: clamp(200px, 17vw, 300px); background: var(--white); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 6px 6px 0 var(--ink); margin-bottom: 24px; overflow: hidden; }
+.step .sn { font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--graphite); letter-spacing: 0.04em; }
+.step h3 { font-family: var(--display); font-weight: 700; font-size: clamp(26px, 2.2vw, 38px); letter-spacing: -0.03em; margin: 6px 0 8px; line-height: 1; }
+.step p { color: var(--graphite); max-width: 30ch; }
+.sv1 .mini { position: absolute; inset: 0; margin: auto; height: 78%; aspect-ratio: 3 / 4; border: 2px solid var(--ink); border-radius: 16px; transform: rotate(var(--r, 0deg)); display: grid; justify-items: center; align-content: end; padding: 10px 8px 12px; }
+.sv1 .mini img { width: 56%; border-bottom: 2.5px dotted var(--construct); }
+.sv1 .mini b { font-family: var(--display); font-size: clamp(13px, 1vw, 17px); margin-top: 6px; letter-spacing: -0.01em; }
+.sv2 { display: flex; justify-content: center; align-items: flex-end; gap: 6%; padding-bottom: 22%; }
+.sv2 img { position: relative; z-index: 1; }
+.sv2 i { position: absolute; left: 10%; right: 10%; bottom: 22%; border-top: 3px dotted var(--construct); }
+.sv3 { display: grid; place-content: center; justify-items: center; gap: 10px; }
+.sv3 .stk { font-weight: 600; font-size: clamp(14px, 1.1vw, 17px); padding: 8px 14px; border-radius: 999px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: var(--stuck-soft); transform: rotate(var(--r, 0deg)); white-space: nowrap; }
+
+/* Lift: answers row */
+.answers-in { margin-top: clamp(80px, 10vw, 140px); }
+.ans-copy h3 { font-family: var(--display); font-weight: 700; font-size: clamp(30px, 3.4vw, 64px); letter-spacing: -0.035em; line-height: 1; }
+.ans-copy .lede { margin-top: 18px; }
+
+/* Trust */
+.nofind { background: var(--stuck-soft); padding-top: clamp(100px, 12vw, 160px); overflow: hidden; }
+.rows-cap { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--stuck-deep); }
+.nofind .rows { margin-top: 18px; }
+.nofind .row span { color: rgba(91, 63, 196, 0.16); }
+.nofind .row span::after { background: var(--ink); }
+.promises { margin-top: clamp(48px, 6vw, 80px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); padding-bottom: clamp(110px, 13vw, 170px); }
+.pr { background: var(--white); border: 2px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); border-radius: 20px; padding: clamp(20px, 2vw, 30px); display: grid; gap: 10px; align-content: start; }
+.pr i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--ink); }
+.pr b { font-family: var(--display); font-weight: 700; font-size: clamp(20px, 1.7vw, 28px); letter-spacing: -0.02em; line-height: 1.1; color: var(--ink); }
+.pr p { color: var(--graphite); font-size: clamp(15px, 1.05vw, 18px); }
+
+
+/* Copy layer additions */
+.alts-lede { margin-top: 18px; }
+.alt.ai { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: center; gap: clamp(16px, 3vw, 48px); }
+.alt.ai .ai-copy b { font-family: var(--display); font-weight: 700; font-size: clamp(24px, 2.2vw, 38px); letter-spacing: -0.025em; line-height: 1.05; display: block; }
+.alt.ai .ai-copy p { color: var(--graphite); font-size: clamp(16px, 1.25vw, 22px); margin-top: 10px; max-width: 30ch; }
+.m-ai { height: auto; min-height: clamp(190px, 15vw, 240px); display: flex; flex-direction: column; gap: 10px; padding: 12px; background: var(--fog); }
+.m-ai .bub { align-self: flex-end; padding: 7px 11px; border-radius: 14px 14px 4px 14px; background: var(--ink); color: var(--on-ink); font-weight: 500; }
+.m-ai .reply { align-self: flex-start; max-width: 92%; background: var(--white); border: 1.5px solid var(--mist); border-radius: 14px 14px 14px 4px; padding: 9px 12px; }
+.m-ai .reply small { font-size: 11px; font-weight: 600; color: var(--graphite); }
+.m-ai .reply p { font-weight: 600; margin: 2px 0 4px; }
+.m-ai ol { margin: 0; padding-left: 18px; color: var(--graphite); line-height: 1.45; }
+.stamp.good { color: var(--good-deep); border-color: var(--good-deep); box-shadow: 3px 3px 0 var(--good-deep); }
+.ailine { margin-top: clamp(48px, 6vw, 88px); font-size: clamp(28px, 3.4vw, 68px); }
+.payoff .ps { display: block; margin-top: 0.9em; font-size: 0.42em; letter-spacing: -0.02em; color: var(--on-ink); font-weight: 600; }
+.lede-m { display: none; }
+.nf-line { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 2.1vw, 36px); line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); max-width: 30ch; margin-top: clamp(32px, 4vw, 56px); }
+.help-line { display: flex; gap: 10px; align-items: flex-start; margin-top: clamp(20px, 2.4vw, 32px); padding-bottom: clamp(100px, 12vw, 160px); font-size: clamp(15px, 1.1vw, 18px); color: var(--graphite); max-width: 60ch; }
+.help-line i { flex: none; width: 12px; height: 12px; margin-top: 0.4em; border-radius: 50%; background: var(--drained); border: 2px solid var(--ink); }
+.nofind .promises { margin-top: clamp(28px, 3vw, 44px); }
+.finale .kin { text-align: center; font-family: var(--display); font-weight: 600; font-size: clamp(18px, 1.6vw, 28px); letter-spacing: -0.015em; color: var(--on-ink-muted); margin-bottom: clamp(18px, 2vw, 32px); }
+.finale .soon-line { text-align: center; font-family: var(--display); font-weight: 600; font-size: clamp(17px, 1.4vw, 24px); color: var(--on-ink); margin-top: clamp(28px, 3vw, 44px); padding-bottom: clamp(36px, 4vw, 64px); border-bottom: 1px solid var(--construct-ink); }
+
+/* What Kinth is: the index for the three benefits below */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.what-grid { margin-top: clamp(24px, 3vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px clamp(32px, 5vw, 96px); align-items: end; }
+.what-grid .lede { max-width: 40ch; }
+@media (max-width: 1180px) { .what-grid { grid-template-columns: 1fr; } .what-grid .lede { justify-self: start; } }
+.intro { display: grid; grid-template-columns: max-content auto; column-gap: clamp(24px, 3vw, 56px); row-gap: clamp(4px, 0.8vw, 14px); align-items: center; justify-items: start; }
+.intro .irow { display: contents; }
+.intro .il { display: block; font-family: var(--display); font-weight: 700; font-size: clamp(48px, 7.6vw, 150px); line-height: 1; letter-spacing: -0.045em; }
+.intro .iv { position: relative; display: block; }
+.iv1 { width: clamp(64px, 6.4vw, 110px); height: clamp(84px, 8.4vw, 146px); }
+.iv1 .mc { position: absolute; inset: 0; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); rotate: -4deg; display: grid; place-items: end center; padding-bottom: 10%; }
+.iv1 .mc img { width: 64%; border-bottom: 2.5px dotted var(--construct); }
+.iv2 { width: clamp(200px, 22vw, 380px); height: clamp(80px, 8vw, 140px); display: flex !important; align-items: flex-end; justify-content: space-between; padding-inline: 4%; }
+.iv2 img { width: 21%; position: relative; z-index: 1; }
+.iv2 b { position: absolute; left: 0; right: 0; bottom: 0; border-top: 3px dotted var(--construct); }
+.iv3 { display: grid !important; justify-items: start; gap: 8px; font-family: var(--body); letter-spacing: 0; line-height: 1.2; }
+.iv3 .stk { font-weight: 600; font-size: clamp(12px, 1vw, 15px); padding: 6px 12px; border-radius: 999px; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); background: var(--stuck-soft); rotate: var(--r, 0deg); white-space: nowrap; }
+/* Notes and answers: sending, compact; answers you got stay visible */
+.send { margin-top: clamp(24px, 2.8vw, 36px); max-width: 440px; position: relative; }
+.send .sq { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: center; background: var(--white); border: 2px solid var(--stuck); border-radius: 14px; box-shadow: 4px 4px 0 var(--ink); padding: 12px 14px; }
+.send .sq img { width: 40px; }
+.send small { font-size: 12px; font-weight: 600; color: var(--graphite); display: block; }
+.send .sq p { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.25; }
+.send .sa { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.send .sa span { font-size: 13px; font-weight: 600; padding: 6px 11px; border-radius: 999px; border: 1.5px solid var(--ink); background: var(--stuck-soft); }
+.send .sa .pick.on { background: var(--ink); color: var(--white); }
+.send .sent { display: block; margin-top: 8px; font-style: normal; font-size: 13px; font-weight: 600; color: var(--stuck-deep); opacity: 0; }
+.got { width: 100%; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; min-height: 30px; }
+.got span { font-weight: 600; font-size: 13px; padding: 5px 11px; border-radius: 14px 14px 14px 4px; background: var(--drained-soft); border: 2px solid var(--ink); }
+@media (max-width: 700px) {
+    .what-grid { grid-template-columns: 1fr; }
+  .iv1 { width: 44px; height: 58px; }
+  .iv2 { width: 100px; height: 50px; }
+  .iv1 .mc { box-shadow: 3px 3px 0 var(--ink); border-radius: 10px; }
+  .intro .il { font-size: clamp(40px, 12vw, 56px); }
+  .intro { column-gap: 14px; }
+  .iv3 .stk:nth-child(2) { display: none; }
+}
+
+@media (max-width: 860px) {
+  .day-in { grid-template-columns: 1fr; align-content: center; gap: 22px; padding-block: 70px 40px; }
+  .clockcol { grid-template-columns: auto auto; align-items: center; justify-content: start; gap: 16px; }
+  .clock { font-size: clamp(54px, 17vw, 96px); }
+  .moodtag img { width: 32px; height: 32px; }
+  .flick { align-items: start; }
+  .flick .grid { grid-template-columns: 1fr; gap: 14px; padding-block: 56px 16px; }
+  .flick .phone { margin-top: 22px; }
+  .flick { min-height: 100vh; min-height: 100lvh; }
+  .flick .lede { display: none; }
+  .phone { width: min(220px, 56vw, 28svh); border-radius: 30px; padding: 12px 10px; gap: 8px; box-shadow: 5px 5px 0 var(--ink); }
+  .phone .q { font-size: 16px; } .card b { font-size: 20px; } .pbtn { height: 40px; font-size: 14px; }
+  .moodrow { margin-top: 12px; gap: 5px; flex-wrap: nowrap; }
+  .moodrow span { font-size: 11.5px; padding: 4px 7px; gap: 5px; white-space: nowrap; }
+  .moodrow span i { width: 8px; height: 8px; }
+  .sel .tag { display: none; }
+  .back .grid, .answers .grid, .trust .grid, .behind .grid, .what-head, .why-grid { grid-template-columns: 1fr; }
+  .draft { justify-self: start; position: relative; top: auto; }
+  .altgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .alt.ai { grid-template-columns: 1fr; }
+  .flick .lede-m { display: block; margin-top: 10px; font-size: 16px; color: var(--graphite); }
+  .steps, .promises { grid-template-columns: 1fr; }
+  .answers-in .board { order: 2; }
+  .flick h2 { font-size: clamp(32px, 8.6vw, 48px); }
+  .today { margin-top: 20px; }
+}
+@media (max-width: 400px) {
+  .moodrow { flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  .altgrid { grid-template-columns: 1fr; gap: 14px; }
+  .mini-ui { height: 170px; }
+  .stamp { right: -8px; }
+  .bubble { font-size: 12px; max-width: 150px; padding: 7px 9px; }
+  .board { min-height: 380px; }
+  .together { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 0; align-items: end; justify-items: center; }
+  .together img { width: 24vw; grid-column: span 2; }
+  .together img:nth-child(5) { grid-column: 2 / span 2; }
+  .together img:nth-child(n+5) { margin-top: -27vw; position: relative; z-index: 1; }
+}
+/* Phones on their side: everything pinned has to fit in a short screen */
+@media (max-height: 520px) and (orientation: landscape) {
+  .day-in { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); padding-block: 24px; gap: 28px; }
+  .clockcol { grid-template-columns: 1fr; gap: 10px; }
+  .clock { font-size: 20vh; }
+  .dline { font-size: 5.4vh; }
+  .lines { gap: 2.4vh; }
+  .payoff { font-size: 9vh; }
+  .flick .grid { grid-template-columns: minmax(0, 1fr) auto; padding-block: 16px; gap: 24px; align-items: center; }
+  .flick { align-items: center; }
+  .flick h2 { font-size: 11vh; }
+  .flick .phone { width: 40vh; margin-top: 0; border-radius: 22px; padding: 8px; gap: 6px; }
+  .phone .q { font-size: 12px; } .card b { font-size: 15px; } .pbtn { height: 30px; font-size: 12px; }
+  .room-copy { top: 16px; }
+  .rc h2 { font-size: 9vh; }
+  .rc p:not(.eyebrow) { display: none; }
+  .live { margin-top: 10px; padding: 5px 12px 5px 9px; }
+}
+/* Reduced motion: static, readable, nothing pinned */
+@media (prefers-reduced-motion: reduce) {
+  .js .opening { display: none; }
+  .colon, .live i { animation: none; }
+  .payoff { grid-area: auto; margin-top: 30px; }
+  .lines, .payoff { grid-area: auto; }
+  .rc2 { display: none; }
+}
+</style>
+
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="kinth-icon" viewBox="14 8 54 60" style="overflow: visible">
+    <rect x="22.6168" y="16.1221" width="21.6" height="44.64" rx="5.184" transform="rotate(6.74449 22.6168 16.1221)" fill="#C9B3FF"/>
+    <rect x="25.2889" y="15.0235" width="19.872" height="42.912" rx="4.32" transform="rotate(6.74449 25.2889 15.0235)" stroke="currentColor" stroke-width="1.728" fill="none"/>
+    <circle cx="49.2121" cy="49.1579" r="14.4" transform="rotate(-7.25551 49.2121 49.1579)" fill="#FFC53D"/>
+    <circle cx="51.1274" cy="47.0992" r="13.536" transform="rotate(-7.25551 51.1274 47.0992)" stroke="currentColor" stroke-width="1.728" fill="none"/>
+  </symbol>
+  <symbol id="kinth-lockup" viewBox="0 0 258 72">
+    <use href="#kinth-icon" x="14" y="8" width="54" height="60"/>
+    <path fill="currentColor" d="M86 67.393V8.80331H97.1637V41.2652C99.8029 40.7373 102.31 39.7081 104.685 38.1773C107.061 36.5938 109.119 34.5617 110.861 32.0808C112.603 29.6 113.817 26.7497 114.503 23.5299H126.379C125.535 26.9081 124.162 30.0487 122.262 32.9518C120.415 35.8549 118.251 38.3885 115.77 40.5526C113.289 42.7167 110.703 44.3266 108.011 45.3823C110.069 45.9629 112.128 46.9658 114.186 48.3909C116.245 49.7633 118.172 51.4524 119.966 53.4582C121.761 55.4111 123.292 57.5753 124.558 59.9505C125.825 62.3258 126.67 64.8066 127.092 67.393H115.216C114.688 64.965 113.817 62.7744 112.603 60.8215C111.389 58.8157 109.964 57.0738 108.327 55.5959C106.744 54.0652 104.976 52.8248 103.023 51.8747C101.122 50.9245 99.1695 50.3439 97.1637 50.1328V67.393H86Z"/>
+    <path fill="currentColor" d="M126.597 67.393V23.5299H137.84V67.393H126.597ZM132.298 18.2252C130.081 18.2252 128.233 17.5654 126.755 16.2458C125.278 14.8734 124.539 13.1843 124.539 11.1786C124.539 9.17279 125.278 7.48372 126.755 6.11135C128.233 4.73898 130.081 4.0528 132.298 4.0528C134.515 4.0528 136.362 4.73898 137.84 6.11135C139.318 7.48372 140.057 9.17279 140.057 11.1786C140.057 13.1843 139.318 14.8734 137.84 16.2458C136.362 17.5654 134.515 18.2252 132.298 18.2252Z"/>
+    <path fill="currentColor" d="M142.533 67.393V23.5299H153.697V32.7934C154.383 30.8404 155.439 29.125 156.864 27.647C158.289 26.1691 159.952 25.0342 161.852 24.2425C163.752 23.3979 165.705 22.9757 167.711 22.9757C171.036 22.9757 173.939 23.7146 176.42 25.1926C178.954 26.6705 180.907 28.8083 182.279 31.6058C183.651 34.3505 184.338 37.6759 184.338 41.5819V67.393H173.253V43.6404C173.253 40.1567 172.356 37.4384 170.561 35.4854C168.766 33.4796 166.418 32.4767 163.514 32.4767C161.561 32.4767 159.846 33.0045 158.368 34.0602C156.89 35.0631 155.729 36.4619 154.884 38.2565C154.093 40.0511 153.697 42.1097 153.697 44.4322V67.393H142.533Z"/>
+    <path fill="currentColor" d="M205.25 67.9472C201.133 67.9472 197.861 66.7332 195.433 64.3052C193.057 61.8243 191.87 58.3142 191.87 53.7749V32.6351H185.061V23.5299H212.851V32.6351H203.192V54.1707C203.192 55.5431 203.588 56.5724 204.379 57.2586C205.171 57.9448 206.068 58.2878 207.071 58.2878C207.705 58.2878 208.285 58.1823 208.813 57.9711C209.394 57.76 209.948 57.4433 210.476 57.021L214.435 64.701C213.062 65.8095 211.637 66.6276 210.159 67.1555C208.681 67.6833 207.045 67.9472 205.25 67.9472ZM188.386 27.0136V23.5299C189.547 23.5299 190.445 23.1868 191.078 22.5006C191.764 21.8144 192.107 20.8907 192.107 19.7295V12.6829H203.192V17.9085C203.192 18.7002 202.981 19.492 202.558 20.2837C202.189 21.0755 201.661 21.7617 200.975 22.3423C200.289 22.9229 199.471 23.3188 198.52 23.5299L188.386 27.0136Z"/>
+    <path fill="currentColor" d="M215.999 67.393V8.80331H227.163V32.7934C227.849 30.8404 228.905 29.125 230.33 27.647C231.755 26.1691 233.418 25.0342 235.318 24.2425C237.218 23.3979 239.171 22.9757 241.177 22.9757C244.502 22.9757 247.405 23.7146 249.886 25.1926C252.42 26.6705 254.373 28.8083 255.745 31.6058C257.117 34.3505 257.803 37.6759 257.803 41.5819V67.393H246.719V43.7196C246.719 40.2359 245.822 37.4911 244.027 35.4854C242.232 33.4796 239.884 32.4767 236.98 32.4767C235.027 32.4767 233.312 33.0045 231.834 34.0602C230.356 35.1159 229.195 36.541 228.35 38.3357C227.559 40.1303 227.163 42.1889 227.163 44.5114V67.393H215.999Z"/>
+  </symbol>
+  <defs><linearGradient id="ce-arc" gradientUnits="userSpaceOnUse" x1="640" y1="120" x2="560" y2="730"><stop offset="0" stop-color="#7E3A6E"/><stop offset="0.5" stop-color="#803C70"/><stop offset="1" stop-color="#F976DC"/></linearGradient></defs>
+  <symbol id="ce-logo" viewBox="0 0 800 800">
+    <circle cx="400" cy="400" r="360" fill="none" stroke="#F976DC" stroke-width="80"/>
+    <path d="M514.2 58.6A360 360 0 0 1 534.9 733.8" fill="none" stroke="url(#ce-arc)" stroke-width="80"/>
+    <path d="M40 400A360 360 0 0 1 514.2 58.6" fill="none" stroke="#F976DC" stroke-width="80" stroke-linecap="round"/>
+    <path fill="#F976DC" d="M323 284H538Q546 284 546 292A69 69 0 0 1 477 361H262Q254 361 254 353A69 69 0 0 1 323 284Z"/>
+    <path fill="#F976DC" d="M323 437H538Q546 437 546 445A69 69 0 0 1 477 514H262Q254 514 254 506A69 69 0 0 1 323 437Z"/>
+  </symbol>
+</svg>
+
+<div class="cursor" aria-hidden="true"></div>
+
+<div class="opening" aria-hidden="true">
+  <svg class="mark" viewBox="10 4 62 68"><use href="#kinth-icon"/></svg>
+  <div class="five">
+    <img src="cast/product-flow.svg" alt="" width="180" height="234">
+    <img src="cast/brand-good.svg" alt="" width="180" height="234">
+    <img src="cast/graphic-meh.svg" alt="" width="180" height="234">
+    <img src="cast/research-stuck.svg" alt="" width="180" height="234">
+    <img src="cast/motion-drained.svg" alt="" width="180" height="234">
+  </div>
+  <span class="skip">Tap to skip</span>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="lockup" href="#top" aria-label="kinth and Creative Equals">
+      <svg class="logo" viewBox="0 0 258 72" aria-hidden="true"><use href="#kinth-lockup"/></svg>
+      <span class="x" aria-hidden="true">×</span>
+      <svg class="ce" viewBox="0 0 800 800" aria-hidden="true"><use href="#ce-logo"/></svg>
+    </a>
+    <span class="soon" id="soon">Coming soon</span>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1 aria-label="Working alone, never on your own.">
+        <span class="mask"><span>Working</span></span> <span class="mask"><span>alone,</span></span>
+        <span class="l2"><span class="sel"><span class="box" aria-hidden="true"><span class="h tl"></span><span class="h tr"></span><span class="h bl"></span><span class="h br"></span><span class="tag">The point</span></span><span class="mask"><span>never</span></span> <span class="mask"><span>on</span></span> <span class="mask"><span>your</span></span> <span class="mask"><span>own.</span></span></span></span>
+      </h1>
+      <div class="hero-sub">
+        <p class="find">Find your kinth.</p>
+        <p>Kinth is a 30-second daily check-in for designers who work on their own. Say how the work's going, and see who else is having the same day as you.</p>
+      </div>
+    </div>
+    <div class="wrap stage">
+      <div class="cast" aria-label="The kinth cast, one character for each design craft">
+        <div class="c" data-d="0.6"><span class="pp"><img data-move="drop" src="cast/product-rest.svg" alt="Product character" width="180" height="234"></span></div>
+        <div class="c" data-d="1"><span class="pp"><img data-move="roll" src="cast/brand-rest.svg" alt="Brand character" width="180" height="234"></span></div>
+        <div class="c" data-d="0.4"><span class="pp"><img data-move="drop" src="cast/graphic-rest.svg" alt="Graphic character" width="180" height="234"></span></div>
+        <div class="c" data-d="0.9"><span class="pp"><img data-move="slide" src="cast/research-rest.svg" alt="UX Research character" width="180" height="234"></span></div>
+        <div class="c" data-d="0.5"><span class="pp"><img data-move="bounce" src="cast/motion-rest.svg" alt="Motion character" width="180" height="234"></span></div>
+        <div class="c" data-d="0.8"><span class="pp"><img data-move="blob" src="cast/illustration-rest.svg" alt="Illustration character" width="180" height="234"></span></div>
+        <div class="c" data-d="0.3"><span class="pp"><img data-move="pop" src="cast/other-rest.svg" alt="Other character" width="180" height="234"></span></div>
+      </div>
+      <div class="horizon"></div>
+      <div class="scrollcue"><i></i>Scroll</div>
+    </div>
+  </section>
+
+  <section class="why ink" aria-label="The problem">
+    <div class="wrap why-in">
+      <p class="eyebrow">THE PROBLEM</p>
+      <h2 class="split"><span class="ln">Design is lonely work.</span> <span class="ln">Nobody tells you&nbsp;that.</span></h2>
+      <div class="why-grid">
+        <p class="why-line">More of us work on our own now. And the hard bits still happen.</p>
+        <div class="draft" aria-hidden="true">
+          <div class="dhead"><b># design-team</b><small><i></i>12 online</small></div>
+          <div class="msg"><span class="av" style="background: var(--good-soft)"><img src="cast/brand-good.svg" alt=""></span><div><b>Priya</b><p>Shipped the new pricing page!</p><span class="rx">3 reactions</span></div></div>
+          <div class="msg"><span class="av" style="background: var(--flow-soft)"><img src="cast/product-flow.svg" alt=""></span><div><b>Tom</b><p>Client loved it. On to the next one</p><span class="rx">5 reactions</span></div></div>
+          <div class="dbox"><span class="ph" id="dph">Message # design-team</span><span id="dtype"></span><i class="caret" id="caret"></i></div>
+          <span class="dnote" id="dnote">Draft deleted</span>
+        </div>
+      </div>
+      <p class="cite"><span>Worth knowing:</span> research suggests even light contact with people you don't know helps you feel you belong, most of all on days you see few people you're close to. That's the idea Kinth is built on. <a href="http://archive.blogs.harvard.edu/socialconnection/?p=236" target="_blank" rel="noopener">Sandstrom &amp; Dunn, 2014</a></p>
+    </div>
+  </section>
+
+  <section class="day ink" id="day" aria-label="A designer's day">
+    <div class="wrap day-in">
+      <div class="clockcol">
+        <p class="eyebrow">A DESIGNER'S DAY</p>
+        <div class="clock" aria-hidden="true"><span class="digit" data-i="0"><span class="strip"></span></span><span class="digit" data-i="1"><span class="strip"></span></span><span class="colon">:</span><span class="digit" data-i="2"><span class="strip"></span></span><span class="digit" data-i="3"><span class="strip"></span></span></div>
+        <span class="moodtag" id="moodtag"><img id="moodimg" src="cast/graphic-meh.svg" alt=""><span id="moodname">Meh</span></span>
+      </div>
+      <div class="stack">
+        <div class="lines" id="lines">
+          <p class="dline" data-time="0910" data-m="meh"><span class="t">09:10</span>Third round of feedback on the <mark style="--hl: var(--meh)">same button.</mark></p>
+          <p class="dline" data-time="1140" data-m="stuck"><span class="t">11:40</span>Two hours <mark style="--hl: var(--stuck)">stuck</mark> on one screen.</p>
+          <p class="dline" data-time="1650" data-m="flow"><span class="t">16:50</span>A win at ten to five, and <mark style="--hl: var(--flow)">nobody to tell.</mark></p>
+        </div>
+        <p class="payoff" id="payoff">Somewhere, another designer is having the <span class="sq">exact same day.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 22 2, 42 2, 62 12 S 102 22, 122 12 S 162 2, 182 12 S 222 22, 242 12 S 282 2, 298 10"/></svg></span><span class="ps" id="ps">You just can't see them. Yet.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="alts" aria-label="Why not just use something else">
+    <div class="wrap">
+      <p class="eyebrow">THE USUAL PLACES</p>
+      <h2 class="split" style="margin-top: 18px">Slack is for work. Socials are for&nbsp;wins.</h2>
+      <p class="lede alts-lede">There are plenty of places to say it. None of them quite fit.</p>
+      <div class="altgrid" id="altgrid">
+        <div class="alt" style="--bg: var(--drained-soft)">
+          <div class="mini-ui m-slack" aria-hidden="true">
+            <div class="ch"><span># general</span><i>47</i></div>
+            <div class="ch"><span># random</span><i>112</i></div>
+            <div class="ch"><span># launches</span><i>9</i></div>
+            <div class="ch"><span># design-crit</span><i>23</i></div>
+            <div class="ch"><span># help</span><i>31</i></div>
+          </div>
+          <b>Slack and Discord</b><p>Always busy, and it feels like you need something worth saying.</p>
+          <span class="stamp" aria-hidden="true">Not quite</span>
+        </div>
+        <div class="alt" style="--bg: var(--flow-soft)">
+          <div class="mini-ui m-social" aria-hidden="true"><div class="feed">
+            <div class="post"><span class="pa" style="background: var(--good)"></span><div><p>Just shipped my dream project!</p><small>&#9829; 2.4k</small></div></div>
+            <div class="post"><span class="pa" style="background: var(--stuck)"></span><div><p>Shortlisted again. So grateful</p><small>&#9829; 981</small></div></div>
+            <div class="post"><span class="pa" style="background: var(--drained)"></span><div><p>New studio, who dis</p><small>&#9829; 5.1k</small></div></div>
+            <div class="post"><span class="pa" style="background: var(--good)"></span><div><p>Just shipped my dream project!</p><small>&#9829; 2.4k</small></div></div>
+            <div class="post"><span class="pa" style="background: var(--stuck)"></span><div><p>Shortlisted again. So grateful</p><small>&#9829; 981</small></div></div>
+          </div></div>
+          <b>Socials</b><p>A highlight reel. Scrolling other people's wins can leave you feeling worse.</p>
+          <span class="stamp" aria-hidden="true">Not quite</span>
+        </div>
+        <div class="alt" style="--bg: var(--stuck-soft)">
+          <div class="mini-ui m-well" aria-hidden="true">
+            <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" class="trk"/><circle cx="32" cy="32" r="26" class="arc"/></svg>
+            <div><b>Day 1 of 30</b><p>You missed yesterday. Journal 300 words to restart your streak.</p></div>
+          </div>
+          <b>Wellbeing apps</b><p>Journals, streaks and therapy talk. Heavy for a Tuesday.</p>
+          <span class="stamp" aria-hidden="true">Not quite</span>
+        </div>
+        <div class="alt ai" style="--bg: var(--white)">
+          <div class="mini-ui m-ai" aria-hidden="true">
+            <span class="bub me">rough day, client hated the concepts</span>
+            <div class="reply"><small>Assistant</small><p>Here are 5 ways to handle difficult feedback:</p><ol><li>Clarify the brief</li><li>Ask for specific examples</li><li>Separate taste from goals</li><li>Propose two directions</li><li>Agree next steps</li></ol></div>
+          </div>
+          <div class="ai-copy"><b>AI assistants</b><p>Brilliant at fixing the work. But it can't tell you anyone else is having the same day.</p></div>
+          <span class="stamp good" aria-hidden="true">Good for the work</span>
+        </div>
+      </div>
+      <div class="ailine" id="ailine">
+        <p class="ai1">AI helps you fix the work.</p>
+        <p class="ai2"><mark>Kinth shows you you're not the only one.</mark></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="what" aria-label="What Kinth is">
+    <div class="wrap">
+      <p class="eyebrow">WHAT KINTH IS</p>
+      <div class="what-grid">
+      <h2 class="intro" id="intro" aria-label="One tap. One room. One lift.">
+        <span class="irow"><span class="il">One tap.</span><span class="iv iv1" aria-hidden="true"><span class="mc" style="background: var(--flow-soft)"><img src="cast/product-flow.svg" alt=""></span></span></span>
+        <span class="irow"><span class="il">One room.</span><span class="iv iv2" aria-hidden="true"><img src="cast/brand-good.svg" alt=""><img src="cast/research-stuck.svg" alt=""><img src="cast/motion-drained.svg" alt=""><img src="cast/illustration-flow.svg" alt=""><b></b></span></span>
+        <span class="irow"><span class="il">One lift.</span><span class="iv iv3" aria-hidden="true"><span class="stk" style="--r: -6deg">Same boat</span><span class="stk" style="--r: 4deg">Behind you</span></span></span>
+      </h2>
+      <p class="lede">A 30-second daily check-in for designers who work on their own. No feed, no profile, no streaks.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="flick" id="flick" aria-label="The check-in">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow"><span class="num">1</span>CHECK IN</p>
+        <h2 class="split" style="margin-top: 18px">Say how it's going, without explaining yourself.</h2>
+        <p class="lede">You don't have to find the words for a rough day. Flick the card to how the work's going, and get back to it.</p>
+        <p class="lede-m">No words needed. Just the colour.</p>
+        <div class="moodrow" id="moodrow">
+          <span data-m="flow"><i style="background: var(--flow)"></i>In the flow</span>
+          <span data-m="good"><i style="background: var(--good)"></i>Good</span>
+          <span data-m="meh"><i style="background: var(--meh)"></i>Meh</span>
+          <span data-m="stuck"><i style="background: var(--stuck)"></i>Stuck</span>
+          <span data-m="drained"><i style="background: var(--drained)"></i>Drained</span>
+        </div>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <span class="notch"></span>
+        <p class="q">How's the work going?</p>
+        <div class="deck" id="deck">
+          <div class="card" style="background: var(--drained-soft)"><img src="cast/motion-drained.svg" alt=""><b>Drained</b></div>
+          <div class="card" style="background: var(--stuck-soft)"><img src="cast/research-stuck.svg" alt=""><b>Stuck</b></div>
+          <div class="card" style="background: var(--meh-soft)"><img src="cast/graphic-meh.svg" alt=""><b>Meh</b></div>
+          <div class="card" style="background: var(--good-soft)"><img src="cast/brand-good.svg" alt=""><b>Good</b></div>
+          <div class="card" style="background: var(--flow-soft)"><img src="cast/product-flow.svg" alt=""><b>In the flow</b></div>
+        </div>
+        <span class="pbtn">Add my colour</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="room" aria-label="The room">
+    <div class="floor" id="floor"><svg id="floorsvg" aria-hidden="true"></svg></div>
+    <div class="world" id="world"></div>
+    <div class="room-copy">
+      <div class="wrap">
+        <div class="rcs">
+          <div class="rc rc1">
+            <p class="eyebrow"><span class="num">2</span>THE ROOM</p>
+            <h2 style="margin-top: 16px">See you're not the only one.</h2>
+            <p>Everyone who checked in today, standing side by side. A stuck Tuesday afternoon feels different when you can see others stuck right beside you.</p>
+          </div>
+        </div>
+        <span class="live"><i></i><b id="count">6</b> designers in the room today</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="back" id="lift" aria-label="Give and get a lift">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow"><span class="num">3</span>NOTES AND ANSWERS</p>
+        <h2 class="split" style="margin-top: 18px">Give and get a lift, without the&nbsp;noise.</h2>
+        <p class="lede">Check in and Kinth writes back, by name, whatever kind of day it is. It's small on purpose: a moment that says your day was noticed. Then answers start to find you from designers who feel the same, and you can send one back in a tap.</p>
+      </div>
+      <div class="today" id="today">
+        <div class="me">
+          <img src="cast/brand-drained.svg" alt="" width="180" height="234">
+          <span class="badge" id="badge" aria-label="Answers that came your way">0</span>
+        </div>
+        <div class="hz"></div>
+        <div class="note">
+          <div class="slip"><small>You · 09:41</small><b>Deadline pressure</b></div>
+          <h3>Drained, and you still showed up, GentleLayer.</h3>
+          <p>That counts. Be gentle with the rest of today.</p>
+        </div>
+        <div class="got" id="got" aria-label="Answers that came your way"></div>
+        <span class="flyer">With you</span><span class="flyer">Go easy</span><span class="flyer">Warm wishes</span><span class="flyer">You showed up</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust ink" aria-label="Built to be trusted">
+    <div class="wrap grid">
+      <div>
+        <p class="eyebrow">BUILT TO BE TRUSTED</p>
+        <h2 class="split" style="margin-top: 18px">Honest, not exposed.</h2>
+        <p class="lede">You get a made-up name from the craft, and your real name never shows. So you can be honest about a rough day. And because your name stays the same, the room starts to feel familiar. You'll get to know QuietKerning, and they'll get to know you.</p>
+      </div>
+      <div class="tagstage">
+        <img class="char" src="cast/illustration-good.svg" alt="" width="180" height="234">
+        <div class="nametag" id="nametag" aria-label="Hello, I'm QuietKerning">
+          <div class="hi">Hello, I'm</div>
+          <div class="reel"><ul id="reel">
+            <li>SoftGutter</li><li>TinyBezier</li><li>CosyGrid</li><li>SleepyPixel</li><li>GentleLayer</li><li>WarmSwatch</li><li>QuietKerning</li>
+          </ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="nofind" aria-label="What you won't find here">
+    <div class="wrap"><p class="rows-cap">What you won't find here</p></div>
+    <div class="rows" aria-label="Streaks, badges, likes, followers, leaderboards, guilt trips, nudges and scores are all left out">
+      <div class="row" id="row1" aria-hidden="true"><span style="--r:-2deg">Streaks</span><span style="--r:1.5deg">Badges</span><span style="--r:-1deg">Likes</span><span style="--r:2deg">Followers</span><span style="--r:-2deg">Streaks</span><span style="--r:1.5deg">Badges</span><span style="--r:-1deg">Likes</span></div>
+      <div class="row" id="row2" aria-hidden="true"><span style="--r:1deg">Leaderboards</span><span style="--r:-2.5deg">Guilt trips</span><span style="--r:1.5deg">Nudges</span><span style="--r:-1deg">Scores</span><span style="--r:1deg">Leaderboards</span><span style="--r:-2.5deg">Guilt trips</span></div>
+    </div>
+    <div class="wrap">
+      <p class="nf-line">No tricks to keep you scrolling. Come back because it helps, not because it nags.</p>
+      <div class="promises" id="promises">
+        <div class="pr"><i style="background: var(--good)"></i><b>Skip a day. Nothing resets.</b><p>No streaks to protect, no "you missed yesterday". The room's there when you need it.</p></div>
+        <div class="pr"><i style="background: var(--stuck)"></i><b>Real designers, never a chatbot.</b><p>Use AI for the work. Kinth is for the people doing it.</p></div>
+        <div class="pr"><i style="background: var(--drained)"></i><b>Help one tap away.</b><p>Kinth is for connection, not clinical care. Crisis-support links are always in the app.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale ink" aria-label="Find your kinth">
+    <div class="wrap">
+      <p class="kin">Kinth: the people who get it, even if you've never met.</p>
+      <h2 id="fin">Find your kinth.</h2>
+      <div class="together" id="together" aria-hidden="true">
+        <img src="cast/product-flow.svg" alt="" width="180" height="234">
+        <img src="cast/brand-good.svg" alt="" width="180" height="234">
+        <img src="cast/graphic-meh.svg" alt="" width="180" height="234">
+        <img src="cast/research-stuck.svg" alt="" width="180" height="234">
+        <img src="cast/motion-drained.svg" alt="" width="180" height="234">
+        <img src="cast/illustration-flow.svg" alt="" width="180" height="234">
+        <img src="cast/other-good.svg" alt="" width="180" height="234">
+      </div>
+      <div class="horizon"></div>
+      <p class="soon-line">Coming soon. We're testing it with a small group of designers first.</p>
+      <div class="fin-foot">
+        <span class="lockup" aria-label="kinth × Creative Equals">
+          <svg class="logo" viewBox="0 0 258 72" aria-hidden="true" style="height: 28px"><use href="#kinth-lockup"/></svg>
+          <span class="x" aria-hidden="true">×</span>
+          <svg class="ce" viewBox="0 0 800 800" aria-hidden="true" style="width: 28px; height: 28px"><use href="#ce-logo"/></svg>
+        </span>
+        <p>A Creative Equals collaboration. No cookies, no tracking. <a href="privacy.html">Privacy</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var opening = document.querySelector('.opening');
+  var CRAFTS = ['product', 'brand', 'graphic', 'research', 'motion', 'illustration', 'other'];
+  var MOODS = ['flow', 'good', 'meh', 'stuck', 'drained'];
+  var VIVID = { flow: '#FFC53D', good: '#3CC6A0', meh: '#E9B98A', stuck: '#B18CFF', drained: '#4DA8FF' };
+  var SOFT = { flow: '#FFF3CC', good: '#DDF5EC', meh: '#F6EFE4', stuck: '#EFE8FF', drained: '#E5F0FC' };
+  var NAMES = { flow: 'Flow', good: 'Good', meh: 'Meh', stuck: 'Stuck', drained: 'Drained' };
+  var LABEL = { flow: 'In the flow', good: 'Good', meh: 'Meh', stuck: 'Stuck', drained: 'Drained' };
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  // Clock strips (rendered even without motion)
+  document.querySelectorAll('.digit .strip').forEach(function (s) { var h = ''; for (var d = 0; d < 10; d++) h += '<b>' + d + '</b>'; s.innerHTML = h; });
+  var digits = Array.prototype.slice.call(document.querySelectorAll('.digit .strip'));
+  function setClock(t) { for (var i = 0; i < 4; i++) digits[i].style.transform = 'translateY(' + (-parseInt(t[i], 10) * 10) + '%)'; }
+  setClock('0910');
+
+  // ---------- Room: build the world ----------
+  var room = document.getElementById('room'), world = document.getElementById('world'), floor = document.getElementById('floor'), fsvg = document.getElementById('floorsvg');
+  var figs = [], you = null, roomGeo = {};
+  var NOTES = [['CosyGrid', 'Stuck', 'Client said "make it pop". Again.'], ['SleepyPixel', 'In the flow', 'Shipped the onboarding. Finally.'], ['SoftGutter', 'Drained', 'Three calls before lunch.']];
+  function buildRoom() {
+    world.innerHTML = ''; figs = []; seed = 7;
+    var vw = room.clientWidth, vh = room.clientHeight, mobile = vw < 700;
+    var copyEl = document.querySelector('.room-copy');
+    var floorTop = Math.max(vh * (mobile ? 0.5 : 0.46), copyEl.offsetTop + copyEl.offsetHeight + 24), floorH = vh - floorTop;
+    var k = Math.min(2.0, Math.max(0.62, vw / 1300));
+    var T = vw * (mobile ? 2.2 : 1.7);            // how far the front row travels
+    floor.style.top = (floorTop + 10) + 'px';   // the floor starts exactly on its back edge
+    roomGeo = { vw: vw, T: T };
+    function feet(z) { return floorTop + 10 + z * floorH * 0.8; }
+    function speed(z) { return 0.4 + 0.75 * z; }
+    function hgt(z) { return Math.min((40 + 160 * Math.pow(z, 1.25)) * k, (floorH * 0.85) * (0.35 + 0.65 * z)); }
+    // Floor depth lines
+    var svg = '';
+    [0, 0.12, 0.27, 0.45, 0.66, 0.9].forEach(function (z) { var y = feet(z) - floorTop - 10; svg += '<line' + (z === 0 ? ' class="edge"' : '') + ' x1="0" x2="' + vw + '" y1="' + (z === 0 ? 1 : y) + '" y2="' + (z === 0 ? 1 : y) + '"/>'; });
+    for (var v = -14; v <= 14; v++) { /* enough rays to reach both edges */ var bx = vw / 2 + v * vw * 0.16; svg += '<line class="ray" x1="' + (vw / 2 + v * vw * 0.04) + '" y1="1" x2="' + bx + '" y2="' + (floorH - 10) + '"/>'; }
+    fsvg.setAttribute('viewBox', '0 0 ' + vw + ' ' + (floorH - 10)); fsvg.innerHTML = svg;
+    // Your spot: front, ends up at 62% across
+    var yz = 0.9, ys = speed(yz), yh = hgt(yz) * 1.05;
+    var youX = vw * (mobile ? 0.5 : 0.6) + T * ys;
+    var placed = [{ x: youX, z: yz, w: yh * 0.77, you: true }];
+    var N = mobile ? 34 : 52, tries = 0, notes = 0;
+    while (placed.length < N + 1 && tries < 3000) {
+      tries++;
+      var z = Math.pow(rnd(), 0.8), s = speed(z), h = hgt(z), w = h * 0.77;
+      var x = vw * 0.2 + rnd() * (vw * 0.75 + T * s);
+      var ok = placed.every(function (p) { var dz = Math.abs(p.z - z); var minGap = (p.w + w) * (p.you ? 0.95 : 0.55); return dz > 0.2 || Math.abs(p.x - x) > minGap; });
+      if (!ok) continue;
+      // keep a clear lane around you (where you'll stand at the end) so you stand out
+      var endX = x - T * s, youEnd = youX - T * ys;
+      if (z > 0.5 && Math.abs(endX - youEnd) < yh * 1.7) continue;
+      if (z > 0.2 && Math.abs(endX - youEnd) < yh * 0.9) continue;
+      placed.push({ x: x, z: z, w: w, h: h, s: s });
+    }
+    placed.forEach(function (p) {
+      var d = document.createElement('div');
+      if (p.you) {
+        d.className = 'fig you'; d.id = 'you';
+        d.style.width = (yh * 0.77) + 'px'; d.style.left = p.x + 'px'; d.style.top = (feet(yz) - yh) + 'px'; d.style.zIndex = 200;
+        d.innerHTML = '<span class="dust"></span><span class="shadow"></span><img src="cast/product-stuck.svg" alt="You, stuck" width="180" height="234"><span class="chip">You · Stuck, with a few others</span>';
+        d._s = ys; you = d;
+      } else {
+        var c = CRAFTS[Math.floor(rnd() * 7)], m = MOODS[Math.floor(rnd() * 5)];
+        if (m === 'stuck' && Math.abs((p.x - T * p.s) - (youX - T * ys)) < vw * 0.35) m = 'good';
+        d.className = 'fig hot';
+        d.style.width = p.w + 'px'; d.style.left = p.x + 'px'; d.style.top = (feet(p.z) - p.h) + 'px'; d.style.zIndex = Math.round(p.z * 100);
+        d.innerHTML = '<span class="shadow"></span><img src="cast/' + c + '-' + m + '.svg" alt="" width="180" height="234">';
+        if (notes < (mobile ? 2 : 3) && p.z > 0.3 && p.z < 0.7 && p.x > vw * (0.55 + notes * 0.5) && (p.x - T * p.s) < vw * 0.2) {
+          var n = NOTES[notes++]; d.innerHTML += '<div class="bubble"><small>' + n[0] + ' · ' + n[1] + '</small>' + n[2] + '</div>'; d.style.zIndex = 150;
+        }
+        d._s = p.s;
+      }
+      d._x = p.x;
+      world.appendChild(d); figs.push(d);
+    });
+  }
+  buildRoom();
+
+  // Split text into words and characters (keeps marks and other elements)
+  function splitChars(el) {
+    var chars = [];
+    (function walk(node) {
+      Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function (w) {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(' ')); return; }
+            var wd = document.createElement('span'); wd.className = 'wd';
+            w.split('').forEach(function (c) { var ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = c; wd.appendChild(ch); chars.push(ch); });
+            frag.appendChild(wd);
+          });
+          n.parentNode.replaceChild(frag, n);
+        } else if (n.nodeType === 1 && !n.matches('svg, .t, .ps, img')) walk(n);
+      });
+    })(el);
+    return chars;
+  }
+
+  if (!window.gsap || reduce) {
+    if (opening) opening.style.display = 'none';
+    setClock('1650');
+    document.getElementById('moodname').textContent = 'In the flow'; document.getElementById('moodimg').src = 'cast/product-flow.svg'; document.getElementById('moodtag').style.backgroundColor = VIVID.flow;
+    var rl = document.getElementById('reel'); rl.style.transform = 'translateY(-' + (rl.children.length - 1) * 54 + 'px)';
+    document.getElementById('badge').textContent = '4';
+    document.querySelectorAll('#today .flyer').forEach(function (f) { var c = document.createElement('span'); c.textContent = f.textContent; document.getElementById('got').appendChild(c); });
+    return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  var root = document.documentElement;
+  window.addEventListener('scroll', function () { root.style.backgroundColor = window.scrollY > root.scrollHeight / 2 ? '#1E1B2E' : '#FFFFFF'; }, { passive: true });
+
+  var lenis = null;
+  if (fine && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.09 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+  }
+
+  // Cursor
+  var cur = document.querySelector('.cursor');
+  function bigOn(el) { if (!fine) return; el.addEventListener('pointerenter', function () { cur.classList.add('big'); }); el.addEventListener('pointerleave', function () { cur.classList.remove('big'); }); }
+  if (fine) {
+    var qx = gsap.quickTo(cur, 'x', { duration: 0.35, ease: 'power3' }), qy = gsap.quickTo(cur, 'y', { duration: 0.35, ease: 'power3' });
+    window.addEventListener('pointermove', function (e) { cur.classList.add('on'); qx(e.clientX); qy(e.clientY); });
+    document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
+  }
+
+  function hop(el, h) {
+    if (el._hopping) return; el._hopping = true;
+    gsap.timeline({ onComplete: function () { el._hopping = false; } })
+      .to(el, { scaleY: 0.86, scaleX: 1.08, duration: 0.08, ease: 'power1.out' })
+      .to(el, { y: -(h || 40), scaleY: 1.08, scaleX: 0.95, duration: 0.2, ease: 'power2.out' })
+      .to(el, { y: 0, scaleY: 1, scaleX: 1, duration: 0.2, ease: 'power2.in' })
+      .to(el, { scaleY: 0.88, scaleX: 1.07, duration: 0.07 })
+      .to(el, { scaleY: 1, scaleX: 1, duration: 0.35, ease: 'elastic.out(1, 0.45)' });
+  }
+
+  // Magnetic "Coming soon"
+  if (fine) {
+    var soon = document.getElementById('soon');
+    soon.addEventListener('pointermove', function (e) { var r = soon.getBoundingClientRect(); gsap.to(soon, { x: (e.clientX - r.left - r.width / 2) * 0.35, y: (e.clientY - r.top - r.height / 2) * 0.35, rotation: (e.clientX - r.left - r.width / 2) * 0.06, duration: 0.3 }); });
+    soon.addEventListener('pointerleave', function () { gsap.to(soon, { x: 0, y: 0, rotation: 0, duration: 0.7, ease: 'elastic.out(1, 0.4)' }); });
+  }
+
+  // ---------- Opening + hero ----------
+  var castImgs = gsap.utils.toArray('.cast img');
+  var heroWords = gsap.utils.toArray('.hero .mask > span');
+  gsap.set(heroWords, { yPercent: 115, rotation: 6 });
+  gsap.set('.sel .box', { scaleX: 0, opacity: 0 });
+  gsap.set('.hero-sub > *', { y: 30, opacity: 0 });
+  gsap.set(castImgs, { opacity: 0 });
+  function heroIn() {
+    var tl = gsap.timeline();
+    tl.to(heroWords, { yPercent: 0, rotation: 0, duration: 1, ease: 'elastic.out(1, 0.75)', stagger: 0.07 }, 0)
+      .to('.sel .box', { scaleX: 1, opacity: 1, duration: 0.6, ease: 'back.out(1.6)' }, 0.55)
+      .to('.hero-sub > *', { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', stagger: 0.1 }, 0.6);
+    castImgs.forEach(function (img, i) {
+      var t = 0.55 + i * 0.12, mv = img.dataset.move;
+      tl.set(img, { opacity: 1 }, t);
+      if (mv === 'drop') tl.fromTo(img, { y: -360 }, { y: 0, duration: 0.85, ease: 'bounce.out' }, t);
+      else if (mv === 'roll') tl.fromTo(img, { x: -260, rotation: -200 }, { x: 0, rotation: 0, duration: 1.1, ease: 'back.out(1.4)' }, t);
+      else if (mv === 'slide') tl.fromTo(img, { x: 120, opacity: 0 }, { x: 0, opacity: 1, duration: 0.8, ease: 'back.out(1.8)' }, t);
+      else if (mv === 'bounce') tl.fromTo(img, { x: -160 }, { x: 0, duration: 1.0, ease: 'power1.out' }, t).fromTo(img, { y: -220 }, { y: 0, duration: 1.0, ease: 'bounce.out' }, t);
+      else if (mv === 'blob') tl.fromTo(img, { scaleY: 0, scaleX: 1.3 }, { scaleY: 1, scaleX: 1, duration: 0.9, ease: 'elastic.out(1, 0.45)' }, t);
+      else tl.fromTo(img, { scale: 0.2 }, { scale: 1, duration: 0.8, ease: 'elastic.out(1, 0.42)' }, t);
+    });
+    tl.add(function () { if (lenis) lenis.start(); startIdle(); }, 1.6);
+  }
+  if (opening) {
+    var mark = opening.querySelector('.mark'), five = gsap.utils.toArray('.opening .five img'), done = false;
+    var otl = gsap.timeline({ onComplete: function () { if (!done) { done = true; opening.style.display = 'none'; } } });
+    otl.from(mark, { scale: 0.4, opacity: 0, duration: 0.5, ease: 'back.out(2)' })
+      .to(mark, { scale: 0, opacity: 0, duration: 0.25, ease: 'power2.in' }, '+=0.25')
+      .from(five, { y: -160, opacity: 0, duration: 0.6, ease: 'bounce.out', stagger: 0.07 }, '-=0.1')
+      .to(five, { keyframes: [{ y: -34, duration: 0.18, ease: 'power2.out' }, { y: 0, duration: 0.18, ease: 'power2.in' }], stagger: 0.07 }, '+=0.1')
+      .addLabel('open', '+=0.15')
+      .to(five, { x: function (i) { return (i - 2) * 160; }, opacity: 0, duration: 0.55, ease: 'power2.in' }, 'open')
+      .to(opening, { '--r': '150vmax', duration: 0.9, ease: 'power2.in' }, 'open+=0.1')
+      .add(heroIn, 'open+=0.35');
+    opening.addEventListener('click', function () { otl.progress(1); });
+  } else heroIn();
+
+  function startIdle() {
+    castImgs.forEach(function (img) { bigOn(img); img.addEventListener('pointerenter', function () { hop(img, 46); }); img.addEventListener('click', function () { hop(img, 60); }); });
+    (function beat() {
+      gsap.delayedCall(4 + Math.random() * 2, function () {
+        var r = castImgs[Math.floor(Math.random() * castImgs.length)], mv = r.dataset.move;
+        if (mv === 'roll') gsap.to(r, { keyframes: [{ rotation: -8, duration: 0.25 }, { rotation: 6, duration: 0.3 }, { rotation: 0, duration: 0.5, ease: 'elastic.out(1,0.4)' }] });
+        else if (mv === 'drop') gsap.to(r, { keyframes: [{ rotation: 5, duration: 0.35, ease: 'sine.inOut' }, { rotation: -4, duration: 0.4, ease: 'sine.inOut' }, { rotation: 0, duration: 0.5, ease: 'sine.inOut' }] });
+        else hop(r, 40);
+        beat();
+      });
+    })();
+  }
+  // Pointer parallax on the hero cast (desktop)
+  if (fine) {
+    var cs = gsap.utils.toArray('.cast .pp');
+    var movers = cs.map(function (c) { return { x: gsap.quickTo(c, 'x', { duration: 0.8, ease: 'power3' }), y: gsap.quickTo(c, 'y', { duration: 0.8, ease: 'power3' }), d: parseFloat(c.parentNode.dataset.d) }; });
+    document.querySelector('.hero').addEventListener('pointermove', function (e) {
+      var nx = e.clientX / window.innerWidth - 0.5, ny = e.clientY / window.innerHeight - 0.5;
+      movers.forEach(function (m) { m.x(nx * 36 * m.d); m.y(ny * 14 * m.d); });
+    });
+  }
+  gsap.to('.hero h1', { yPercent: -28, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  // The cast walks along the horizon as you scroll, then steps off the end into the dark
+  var walkers = gsap.utils.toArray('.cast .c'), walkGeo = [];
+  function measureWalk() {
+    var hz = document.querySelector('.stage .horizon').getBoundingClientRect();
+    walkGeo = walkers.map(function (c, i) {
+      gsap.set(c, { x: 0, y: 0, rotation: 0, scaleX: 1, scaleY: 1, opacity: 1 });
+      var r = c.getBoundingClientRect();
+      var w = r.width;
+      return { edge: hz.right - r.left - w * 0.45, w: w, lag: (walkers.length - 1 - i) * w * 0.25, phase: i * 0.37, dir: i % 2 ? 1 : -1 };
+    });
+  }
+  function walk(p) {
+    var F = window.innerHeight * 0.4, D = 0;
+    walkGeo.forEach(function (g) { D = Math.max(D, g.edge + F + g.lag); });
+    walkers.forEach(function (c, i) {
+      var g = walkGeo[i]; if (!g) return;
+      var x = Math.max(0, p * D - g.lag);                       // everyone walks at the same pace, in a line
+      var step = x / Math.max(28, g.w * 0.42);
+      var bounce = Math.abs(Math.sin((step + g.phase) * Math.PI));
+      var y = x > 0 ? -bounce * Math.min(18, g.w * 0.14) : 0;
+      var sq = x > 0 ? 1 - (1 - bounce) * 0.07 : 1;
+      var rot = x > 0 ? Math.sin((step + g.phase) * Math.PI) * 4 : 0;
+      var over = x - g.edge, op = 1;
+      if (over > 0) {                                           // stepped off the end: drop into the dark
+        y = over * 0.5 + over * over * 0.01; rot = g.dir * over * 0.22; sq = 1;
+        op = Math.max(0, 1 - Math.max(0, over - F * 0.55) / (F * 0.45));
+        if (over > F) { over = F; y = over * 0.5 + over * over * 0.01; }   // stop once gone
+      }
+      gsap.set(c, { x: x, y: y, rotation: rot, scaleY: sq, scaleX: 2 - sq, opacity: op, visibility: op > 0 ? 'visible' : 'hidden' });
+    });
+  }
+  measureWalk();
+  ScrollTrigger.create({ trigger: '.hero', start: 'top top', endTrigger: '.stage', end: 'bottom 12%', scrub: 0.5,
+    onRefreshInit: function () { walk(0); }, onRefresh: function (self) { measureWalk(); walk(self.progress); },
+    onUpdate: function (self) { walk(self.progress); } });
+
+  // ---------- Headlines: characters tumble in ----------
+  gsap.utils.toArray('h2.split').forEach(function (h) {
+    var chs = splitChars(h);
+    // Letters rise out of a mask word by word: smooth, plays once
+    gsap.from(chs, { yPercent: 118, duration: 1.05, ease: 'power4.out', stagger: 0.014, force3D: true,
+      scrollTrigger: { trigger: h, start: 'top 82%', once: true } });
+  });
+
+  // ---------- Ink chapters open like a card ----------
+  ['.why', '.trust', '.finale'].forEach(function (sel) {
+    gsap.fromTo(sel, { clipPath: 'inset(7% 5% 0% 5% round 48px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: sel === '.why' ? { trigger: '.hero', start: 'bottom bottom', end: 'bottom top', scrub: true } : { trigger: sel, start: 'top bottom', end: 'top 30%', scrub: true } });
+  });
+
+  // ---------- The problem: beats light up word by word as you read ----------
+  gsap.utils.toArray('#beats .beat').forEach(function (b) {
+    splitChars(b);
+    var ws = gsap.utils.toArray(b.querySelectorAll('.wd')), mk = b.querySelector('mark');
+    var btl = gsap.timeline({ scrollTrigger: { trigger: b, start: 'top 90%', end: 'top 52%', scrub: true } });
+    btl.fromTo(ws, { opacity: 0.16 }, { opacity: 1, stagger: 0.1, ease: 'none' });
+    if (mk) { mk.style.backgroundImage = 'none'; var mw = mk.querySelectorAll('.wd'); gsap.set(mw, { '--s': 0 }); btl.to(mw, { '--s': 1, stagger: 0.15, duration: 0.4, ease: 'none' }); }
+  });
+  // A message typed, then deleted
+  var dtype = document.getElementById('dtype'), dph = document.getElementById('dph'), dnote = document.getElementById('dnote');
+  var said = 'Anyone else having a rough day?', st = { n: 0 };
+  function showTyped() { var n = Math.round(st.n); dtype.textContent = said.slice(0, n); dph.style.opacity = n ? 0 : 1; }
+  var ttl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.6 });
+  ttl.to(st, { n: said.length, duration: 2.2, ease: 'none', onUpdate: showTyped }, 0.6)
+     .to(st, { n: 0, duration: 0.9, ease: 'power1.in', onUpdate: showTyped }, '+=1.3')
+     .fromTo(dnote, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.3 }, '+=0.15')
+     .to(dnote, { opacity: 0, duration: 0.4 }, '+=1.4');
+  ScrollTrigger.create({ trigger: '.draft', start: 'top 85%', end: 'bottom top', onToggle: function (self) { self.isActive ? ttl.play() : ttl.pause(); } });
+
+  // ---------- A designer's day ----------
+  var dlines = gsap.utils.toArray('#lines .dline');
+  var lineChars = dlines.map(function (l) { return splitChars(l); });
+  var marks = gsap.utils.toArray('#lines mark');
+  var payChars = splitChars(document.getElementById('payoff'));
+  var sqPath = document.querySelector('.payoff path'), sqLen = 320;
+  gsap.set(sqPath, { strokeDasharray: sqLen, strokeDashoffset: sqLen });
+  gsap.set(lineChars.flat ? lineChars.flat() : [].concat.apply([], lineChars), { yPercent: 110, rotationX: -70, opacity: 0, transformPerspective: 600, transformOrigin: '50% 100%' });
+  gsap.set('#lines .t', { opacity: 0, x: -20 });
+  gsap.set(marks, { '--s': 0 });
+  gsap.set(payChars, { yPercent: 120, rotation: function () { return gsap.utils.random(-25, 25); }, opacity: 0 });
+  var moodtag = document.getElementById('moodtag'), moodimg = document.getElementById('moodimg'), moodname = document.getElementById('moodname');
+  var IMG = { meh: 'graphic-meh', stuck: 'research-stuck', drained: 'motion-drained', flow: 'product-flow' };
+  digits.forEach(function (dg, i) { dg.style.transform = ''; gsap.set(dg, { yPercent: -parseInt('0910'[i], 10) * 10 }); });
+  var dtl = gsap.timeline({ scrollTrigger: { trigger: '#day', start: 'top top', end: '+=230%', scrub: 0.7, pin: true } });
+  var curTime = '0910';
+  dlines.forEach(function (l, i) {
+    var at = i * 1.3, tm = l.dataset.time, m = l.dataset.m;
+    // clock rolls to the new time
+    for (var d = 0; d < 4; d++) {
+      if (tm[d] !== curTime[d]) dtl.fromTo(digits[d], { yPercent: -parseInt(curTime[d], 10) * 10 }, { yPercent: -parseInt(tm[d], 10) * 10, duration: 0.45, ease: 'back.out(1.6)', immediateRender: false }, at + d * 0.05);
+    }
+    curTime = tm;
+    dtl.call(function (mm) { return function () { moodname.textContent = LABEL[mm]; moodimg.src = 'cast/' + IMG[mm] + '.svg'; moodtag.style.backgroundColor = VIVID[mm]; }; }(m), null, at + 0.05);
+    dtl.fromTo(moodimg, { scale: 0.4, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.4, ease: 'back.out(3)', immediateRender: false }, at + 0.05);
+    if (i > 0) dtl.to(dlines.slice(0, i), { opacity: 0.22, duration: 0.3 }, at);
+    dtl.to(l.querySelector('.t'), { opacity: 1, x: 0, duration: 0.3 }, at)
+       .to(lineChars[i], { yPercent: 0, rotationX: 0, opacity: 1, duration: 0.55, ease: 'back.out(1.6)', stagger: 0.012 }, at + 0.05)
+       .to(l.querySelector('mark'), { '--s': 1, duration: 0.35, ease: 'power2.out' }, at + 0.55);
+  });
+  // payoff
+  var pAt = dlines.length * 1.3 + 0.3;
+  dtl.to('#lines', { opacity: 0, y: -60, scale: 0.94, duration: 0.5, ease: 'power2.in' }, pAt)
+     .to('.clockcol', { opacity: 0.35, duration: 0.5 }, pAt)
+     .to(payChars, { yPercent: 0, rotation: 0, opacity: 1, duration: 0.6, ease: 'back.out(2)', stagger: 0.014 }, pAt + 0.3)
+     .to(sqPath, { strokeDashoffset: 0, duration: 0.5, ease: 'power1.inOut' }, pAt + 1.2)
+     .fromTo('#ps', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: 'power3.out' }, pAt + 1.6)
+     .to({}, { duration: 0.6 });
+
+  // ---------- Flick ----------
+  var cards = gsap.utils.toArray('#deck .card').reverse();
+  var order = ['flow', 'good', 'meh', 'stuck', 'drained'];
+  var chips = document.querySelectorAll('#moodrow span'), flickSec = document.getElementById('flick');
+  function setMood(i) {
+    var m = order[Math.max(0, Math.min(4, i))];
+    chips.forEach(function (c) { c.classList.toggle('on', c.dataset.m === m); });
+    flickSec.style.backgroundColor = SOFT[m];
+  }
+  setMood(0);
+  cards.forEach(function (c, i) { gsap.set(c, { scale: 1 - i * 0.05, y: i * 14, zIndex: 10 - i }); });
+  var ftl = gsap.timeline({ scrollTrigger: { trigger: flickSec, start: 'top top', end: '+=170%', scrub: 0.7, pin: true, onUpdate: function (self) { setMood(Math.floor(self.progress * 4.999 * 0.97)); } } });
+  cards.slice(0, 4).forEach(function (c, i) {
+    var dir = i % 2 ? 1 : -1;
+    ftl.to(c, { x: dir * 420, rotation: dir * 24, opacity: 0, duration: 1, ease: 'power2.in' }, i)
+       .to(cards.slice(i + 1), { scale: function (j) { return 1 - j * 0.05; }, y: function (j) { return j * 14; }, duration: 1, ease: 'back.out(1.6)' }, i + 0.2);
+  });
+  ftl.to('.phone .pbtn', { scale: 0.94, duration: 0.15, yoyo: true, repeat: 1 }, 4.1).to({}, { duration: 0.6 });
+
+  // ---------- Kinth writes back ----------
+  var got = document.getElementById('got'), badge = document.getElementById('badge'), flyers = gsap.utils.toArray('#today .flyer'), meImg = document.querySelector('#today .me img');
+  var btl = gsap.timeline({ paused: true });
+  btl.fromTo(meImg, { y: -300 }, { y: 0, duration: 0.6, ease: 'power2.in' })
+     .to(meImg, { scaleY: 0.8, scaleX: 1.12, duration: 0.08 })
+     .to(meImg, { scaleY: 1, scaleX: 1, duration: 0.5, ease: 'elastic.out(1, 0.4)' })
+     .from('#today .note', { y: 60, opacity: 0, duration: 0.6, ease: 'back.out(1.6)' }, 0.6)
+     .from('#today .slip', { scale: 1.5, rotation: 14, opacity: 0, duration: 0.6, ease: 'elastic.out(1, 0.45)' }, 0.95)
+     .from('#today .note h3', { y: 14, opacity: 0, duration: 0.45 }, 1.2)
+     .from('#today .note p', { y: 10, opacity: 0, duration: 0.4 }, 1.45)
+     .from(badge, { scale: 0, duration: 0.4, ease: 'back.out(3)' }, 1.7);
+  flyers.forEach(function (f, i) {
+    var at = 2.2 + i * 0.55;
+    btl.fromTo(f, { left: i % 2 ? '96%' : '-6%', top: (62 + i * 6) + '%', opacity: 0, scale: 0.8, rotation: i % 2 ? 8 : -8 },
+      { left: window.innerWidth < 600 ? '44%' : '68%', top: '12%', opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: 'power2.inOut' }, at)
+      .to(f, { scale: 0.2, opacity: 0, duration: 0.2 }, at + 0.6)
+      .call(function (n, txt) { return function () { badge.textContent = n; var c = document.createElement('span'); c.textContent = txt; got.appendChild(c); gsap.from(c, { scale: 0.3, opacity: 0, duration: 0.45, ease: 'back.out(2.5)' }); }; }(i + 1, f.textContent), null, at + 0.62)
+      .fromTo(badge, { scale: 1.35 }, { scale: 1, duration: 0.45, ease: 'elastic.out(1, 0.4)', immediateRender: false }, at + 0.62);
+  });
+  ScrollTrigger.create({ trigger: '#today', start: 'top 70%', onEnter: function () { btl.restart(); }, onLeaveBack: function () { btl.progress(0).pause(); badge.textContent = '0'; got.innerHTML = ''; } });
+  bigOn(meImg); meImg.addEventListener('pointerenter', function () { hop(meImg, 30); });
+
+  // ---------- Room: walk through it with the camera up high ----------
+  var rtl;
+  function roomTimeline() {
+    if (rtl) { rtl.scrollTrigger && rtl.scrollTrigger.kill(); rtl.kill(); }
+    var T = roomGeo.T, vw = roomGeo.vw;
+    var bubbles = Array.prototype.slice.call(world.querySelectorAll('.bubble'));
+    function edgeBubbles() { var vwn = room.clientWidth; bubbles.forEach(function (bb) { var r = bb.getBoundingClientRect(); var inside = r.left >= 8 && r.right <= vwn - 8; if (bb._in !== inside) { bb._in = inside; gsap.to(bb, { opacity: inside ? 1 : 0, scale: inside ? 1 : 0.85, duration: 0.25, overwrite: true }); } }); }
+    rtl = gsap.timeline({ onUpdate: edgeBubbles, scrollTrigger: { trigger: room, start: 'top top', end: '+=' + (T * 0.75), scrub: 0.8, pin: true, invalidateOnRefresh: false } });
+    figs.forEach(function (f) {
+      rtl.fromTo(f, { x: 0 }, { x: -T * f._s, ease: 'none', duration: 1 }, 0);
+      // figures that start off screen drop in as they arrive
+      if (f !== you) {
+        var pIn = (f._x - vw * 0.92) / (T * f._s);
+        if (pIn > 0.02 && pIn < 0.95) rtl.fromTo(f.querySelector('img'), { y: -260 }, { y: 0, duration: 0.07, ease: 'bounce.out', immediateRender: true }, pIn);
+      }
+    });
+    var cnt = { n: 6 }, countEl = document.getElementById('count');
+    rtl.to(cnt, { n: 17, duration: 1, ease: 'none', onUpdate: function () { var v = Math.round(cnt.n); if (countEl.textContent != v) { countEl.textContent = v; gsap.fromTo(countEl, { y: -6 }, { y: 0, duration: 0.25 }); } } }, 0);
+    // You drop in near the end
+    var yimg = you.querySelector('img'), chip = you.querySelector('.chip'), dust = you.querySelector('.dust');
+    rtl.fromTo(yimg, { y: -700, opacity: 0 }, { y: 0, opacity: 1, duration: 0.07, ease: 'power2.in', immediateRender: true }, 0.8)
+       .to(yimg, { scaleY: 0.78, scaleX: 1.14, duration: 0.012 }, 0.87)
+       .to(dust, { opacity: 1, scaleX: 1.3, duration: 0.015 }, 0.87)
+       .to(yimg, { scaleY: 1, scaleX: 1, duration: 0.05, ease: 'elastic.out(1, 0.4)' }, 0.882)
+       .to(dust, { opacity: 0, scaleX: 1.8, duration: 0.04 }, 0.89)
+       .fromTo(chip, { scale: 1.35, rotation: 10, opacity: 0 }, { scale: 1, rotation: 0, opacity: 1, duration: 0.05, ease: 'back.out(2)', immediateRender: true }, 0.9);
+    edgeBubbles(); requestAnimationFrame(edgeBubbles);
+  }
+  roomTimeline();
+  world.addEventListener('pointerover', function (e) { var f = e.target.closest('.fig.hot'); if (f) { hop(f.querySelector('img'), 28 + f.offsetWidth * 0.15); cur.classList.add('big'); } });
+  world.addEventListener('pointerout', function (e) { if (e.target.closest('.fig.hot')) cur.classList.remove('big'); });
+
+
+  // ---------- Name tag ----------
+  var reel = document.getElementById('reel'), items = reel.children.length;
+  var ntl = gsap.timeline({ paused: true })
+    .fromTo('#nametag', { scale: 1.5, rotation: 14, opacity: 0 }, { scale: 1, rotation: -6, opacity: 1, duration: 0.7, ease: 'elastic.out(1, 0.45)' })
+    .fromTo(reel, { y: 0 }, { y: -(items - 1) * 54, duration: 1.6, ease: 'power3.inOut' }, 0.35)
+    .to('#nametag', { rotation: -4, duration: 0.3, ease: 'back.out(3)' });
+  ScrollTrigger.create({ trigger: '.tagstage', start: 'top 70%', onEnter: function () { ntl.restart(); }, onLeaveBack: function () { ntl.progress(0).pause(); } });
+  gsap.to('.tagstage .char', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.trust', start: 'top bottom', end: 'bottom top', scrub: true } });
+  var nchar = document.querySelector('.tagstage .char'); bigOn(nchar); nchar.addEventListener('pointerenter', function () { hop(nchar, 40); });
+
+  // ---------- Won't ----------
+  gsap.fromTo('#row1', { xPercent: 0 }, { xPercent: -28, ease: 'none', scrollTrigger: { trigger: '.rows', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.fromTo('#row2', { xPercent: -30 }, { xPercent: 0, ease: 'none', scrollTrigger: { trigger: '.rows', start: 'top bottom', end: 'bottom top', scrub: true } });
+  gsap.utils.toArray('.row span').forEach(function (s) { s.style.setProperty('--s', 0); });
+  gsap.to('.row span', { '--s': 1, duration: 0.5, ease: 'power3.out', stagger: 0.06, scrollTrigger: { trigger: '.rows', start: 'top 75%' } });
+
+  // ---------- Why not just: cards slap down, the crosses stamp ----------
+  var alts = gsap.utils.toArray('#altgrid .alt');
+  gsap.set(alts, { y: 70, opacity: 0, rotation: function (i) { return i % 2 ? 4 : -4; } });
+  gsap.set('#altgrid .stamp', { opacity: 0, scale: 2.2 });
+  var atl = gsap.timeline({ scrollTrigger: { trigger: '#altgrid', start: 'top 78%', once: true } });
+  atl.to(alts, { y: 0, opacity: 1, rotation: 0, duration: 0.8, ease: 'back.out(1.5)', stagger: 0.1 });
+  // Each little app plays out why it doesn't fit
+  var badges = gsap.utils.toArray('.m-slack .ch i');
+  var slackTl = gsap.timeline({ paused: true, repeat: -1 });
+  for (var k = 0; k < 10; k++) slackTl.call(function () { var bd = badges[Math.floor(Math.random() * badges.length)]; bd.textContent = (parseInt(bd.textContent, 10) || 0) + 1 + Math.floor(Math.random() * 3); gsap.fromTo(bd, { scale: 1.45 }, { scale: 1, duration: 0.35, ease: 'back.out(3)' }); }, null, k * 0.32);
+  var feedTl = gsap.timeline({ paused: true, repeat: -1 });
+  feedTl.fromTo('.m-social .feed', { y: 0 }, { y: function () { var ps = document.querySelectorAll('.m-social .post'); return -(ps[3].offsetTop - ps[0].offsetTop); }, duration: 7, ease: 'none' });
+  var wellTl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.2 });
+  wellTl.fromTo('.m-well .arc', { strokeDashoffset: 163.4 }, { strokeDashoffset: 158, duration: 0.6, ease: 'power2.out' })
+        .fromTo('.m-well b', { x: 0 }, { keyframes: [{ x: -4, duration: 0.06 }, { x: 4, duration: 0.06 }, { x: -3, duration: 0.06 }, { x: 0, duration: 0.06 }] }, '+=0.4');
+  var aiItems = gsap.utils.toArray('.m-ai .reply, .m-ai li');
+  var aiTl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.6 });
+  aiTl.set(aiItems, { opacity: 0, y: 8 }).set('.m-ai .bub', { opacity: 0, y: 8 })
+      .to('.m-ai .bub', { opacity: 1, y: 0, duration: 0.3, ease: 'back.out(2)' }, 0.2)
+      .to(aiItems, { opacity: 1, y: 0, duration: 0.25, stagger: 0.28 }, 1.0)
+      .to('.m-ai .bub, .m-ai .reply', { opacity: 0, duration: 0.3 }, '+=2.4');
+  var minis = [slackTl, feedTl, wellTl, aiTl];
+  atl.add(function () { minis.forEach(function (m) { m.play(); }); }, 0.6);
+  atl.to('#altgrid .stamp', { opacity: 1, scale: 1, duration: 0.35, ease: 'back.out(2.5)', stagger: 0.28 }, 2.4);
+  alts.forEach(function (a, i) { atl.to(a, { keyframes: [{ y: 3, duration: 0.06 }, { y: 0, duration: 0.18, ease: 'power2.out' }] }, 2.48 + i * 0.28); });
+  ScrollTrigger.create({ trigger: '#altgrid', start: 'top bottom', end: 'bottom top', onToggle: function (self) { if (!atl.progress()) return; minis.forEach(function (m) { self.isActive ? m.play() : m.pause(); }); } });
+  alts.forEach(function (a) { a.addEventListener('pointerenter', function () { gsap.to(a, { keyframes: [{ rotation: -2, duration: 0.12 }, { rotation: 1.5, duration: 0.14 }, { rotation: 0, duration: 0.5, ease: 'elastic.out(1, 0.4)' }] }); }); });
+  var ai2 = document.querySelector('#ailine .ai2 mark'); splitChars(ai2); ai2.style.backgroundImage = 'none';
+  var aiWords = gsap.utils.toArray('#ailine .ai2 mark .wd');
+  gsap.set(aiWords, { '--s': 0 });
+  var aitl = gsap.timeline({ scrollTrigger: { trigger: '#ailine', start: 'top 80%', once: true } });
+  aitl.from('#ailine .ai1', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out' })
+      .from('#ailine .ai2', { y: 30, opacity: 0, duration: 0.7, ease: 'power3.out' }, 0.35)
+      .to(aiWords, { '--s': 1, duration: 0.35, ease: 'power2.out', stagger: 0.08 }, 0.9);
+
+
+  // ---------- Trust promises + who's behind it ----------
+
+  // ---------- What Kinth is: the index ----------
+  gsap.utils.toArray('#intro .irow').forEach(function (r) {
+    var tl = gsap.timeline({ scrollTrigger: { trigger: r.querySelector('.il'), start: 'top 85%', once: true } });
+    tl.from(r.querySelector('.il'), { yPercent: 60, opacity: 0, duration: 0.9, ease: 'power4.out' })
+      .from(r.querySelectorAll('.iv > *'), { y: 30, scale: 0.5, opacity: 0, duration: 0.6, ease: 'back.out(2.2)', stagger: 0.07 }, 0.25);
+  });
+  gsap.from('#promises .pr', { y: 50, opacity: 0, duration: 0.8, ease: 'power3.out', stagger: 0.12, scrollTrigger: { trigger: '#promises', start: 'top 82%', once: true } });
+
+  // ---------- Finale ----------
+  var fin = document.getElementById('fin');
+  fin.setAttribute('aria-label', fin.textContent);
+  var finChars = splitChars(fin);
+  gsap.from(finChars, { y: -240, opacity: 0, duration: 0.9, ease: 'bounce.out', stagger: 0.05, scrollTrigger: { trigger: '.finale', start: 'top 65%' } });
+  var tog = gsap.utils.toArray('#together img');
+  gsap.from(tog, { y: -200, opacity: 0, duration: 0.8, ease: 'bounce.out', stagger: 0.1, scrollTrigger: { trigger: '#together', start: 'top 85%' },
+    onComplete: function () { (function wave() { tog.forEach(function (t, i) { gsap.delayedCall(i * 0.09, function () { hop(t, 36); }); }); gsap.delayedCall(5, wave); })(); } });
+  tog.forEach(function (t) { bigOn(t); t.addEventListener('pointerenter', function () { hop(t, 50); }); });
+
+  // Rebuild the room if the width changes a lot
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () {
+    if (Math.abs(window.innerWidth - lastW) < 80) return; lastW = window.innerWidth;
+    buildRoom(); roomTimeline(); ScrollTrigger.refresh();
+  });
+  // Triggers were made out of page order (pins come later), so sort them before measuring
+  ScrollTrigger.sort(); ScrollTrigger.refresh();
+  window.addEventListener('load', function () { ScrollTrigger.sort(); ScrollTrigger.refresh(); });
+})();
+</script>
+
+</body>
+</html>
